@@ -1,6 +1,6 @@
 package: madx
 description: MAD-X accelerator optics design and tracking code
-version: "master"
+version: "5.09.03"
 source: https://github.com/MethodicalAcceleratorDesign/MAD-X
 tag: "%(version)s"
 requires:
