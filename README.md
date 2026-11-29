@@ -41,7 +41,6 @@ Any `package:` name in this repository can be built directly. Package names are 
 | `dev` | Where recipe work happens; merged into `main` at release time. |
 | `LCG_110` | The LCG 110 release recipes. |
 | `LCG_110b` | LCG 110 with security upgrades of some packages. |
-| `devel` | Older development branch; not used by the default builds. |
 
 The `stacks.bits` `dev3`/`dev4` nightly profiles need no branch of their own: they build the release branch's recipes with a few packages pinned to development heads or fixed tags.
 
@@ -79,18 +78,11 @@ Three things make this hold:
 - **Tag the release branch, not `main` afterwards.** `main` can pick up unrelated
   work between the release and the merge back, and a tag placed on it then stops
   being the tree that was built.
-- **Merge the release fixes back; never cherry-pick them.** LCG_110 was cherry-picked,
-  so 12 of its 13 commits reached `main` as *different* commits: `git log main..LCG_110`
-  claimed 13 were missing when only one was, and it took `git cherry` to tell which.
-  A merge keeps the ancestry honest.
+- **Merge the release fixes back; never cherry-pick them.** A merge keeps the ancestry honest.
 - **Merge `main` into `dev` after each release** (the last line above). Without it `main`
   carries a merge commit `dev` lacks, and the next `dev` → `main` stops being a
   fast-forward. `--ff-only` above is deliberate: it fails loudly rather than quietly
   creating a merge.
-
-One cross-repository constraint: `dev` may rely on a `bits` feature or repository
-layout that has not reached `bits`' own `main` yet. Since the default builds track both
-`main` branches, check that before letting `main` follow `dev`.
 
 ### Editing recipes
 
