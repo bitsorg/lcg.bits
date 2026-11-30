@@ -15,6 +15,8 @@ build_requires:
 license: BSD-3-Clause
 references:
   - pkg:pypi/cx-oracle@%(version)s
+patches:
+  - "%(name)s-%(version)s.patch"
 ---
 #!/bin/bash -e
 export ORACLE_HOME="${ORACLE_ROOT}"

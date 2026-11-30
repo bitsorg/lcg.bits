@@ -1,0 +1,8 @@
+--- a/setup.py
++++ b/setup.py
+@@ -6 +6 @@
+-import pkg_resources
++# bits: setuptools 82 removed pkg_resources; the assertion below is vacuous
+@@ -16 +16 @@
+-pkg_resources.require("setuptools>=40.6.0")
++# bits: was pkg_resources.require("setuptools>=40.6.0")
