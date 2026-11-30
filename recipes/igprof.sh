@@ -1,6 +1,6 @@
 package: igprof
 description: IgProf performance and memory profiler
-version: "5.9.18"
+version: "6.0.0"
 sbom: tool
 source: https://github.com/igprof/igprof
 tag: "v%(version)s"
