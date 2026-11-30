@@ -27,6 +27,9 @@ function Configure() {
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
       -DCMAKE_BUILD_TYPE=Release \
+    `# Declares a cmake_minimum_required below the floor CMake 4 accepts;` \
+    `# nothing newer upstream.` \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DBUILD_TEST=OFF \
     -DBUILD_TEST_EXAMPLES=OFF \
     -DBUILD_DOC=OFF \
