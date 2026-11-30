@@ -1,7 +1,7 @@
 package: marlinkinfitprocessors
 description: MarlinKinFitProcessors Marlin processors using kinematic fitting
-version: "00.05.01"
-tag: "v00-05-01"
+version: "00.06"
+tag: "v00-06"
 source: https://github.com/iLCSoft/MarlinKinfitProcessors.git
 requires:
   - CMake
