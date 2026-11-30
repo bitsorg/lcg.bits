@@ -18,6 +18,11 @@ license: Apache-2.0
 ##############################
 MODULE_OPTIONS="--inc"
 ##############################
+# v0.8.1 is CMAKE_MINIMUM_REQUIRED below the floor CMake 4 accepts, and it is
+# still the newest upstream tag, as lcgcmake also pins. Export rather than -D:
+# this recipe keeps CMakeRecipe's default Configure.
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+##############################
 function Make() {
   make ${JOBS:+-j $JOBS}
   mkdir -p "$INSTALLROOT/include/umesimd"
