@@ -1,7 +1,7 @@
 package: lcfivertex
 description: LCFIVertex vertex finder Marlin processor
-version: "00.09"
-tag: "v00-09"
+version: "00.10"
+tag: "v00-10"
 source: https://github.com/iLCSoft/LCFIVertex.git
 requires:
   - CMake
