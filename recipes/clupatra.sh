@@ -24,3 +24,8 @@ license: GPL-3.0-or-later
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+# 01.04 declares CMAKE_MINIMUM_REQUIRED(VERSION 2.6), below what CMake 4
+# accepts, and lcgcmake's devkey pins the same version, so there is nothing to
+# move to. Export rather than -D: the recipe keeps CMakeRecipe's default.
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+##############################
