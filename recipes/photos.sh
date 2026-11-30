@@ -10,7 +10,7 @@ build_requires:
 license: LicenseRef-PHOTOS
 # Redistribution cleared: ATLAS, LHCb, ALICE, CMS and Key4hep already distribute it on CVMFS (2026-10-19).
 patches:
-  - %(name)s-%(version)s.patch
+  - "%(name)s-%(version)s.patch"
 ---
 #!/bin/bash -e
 ##############################
