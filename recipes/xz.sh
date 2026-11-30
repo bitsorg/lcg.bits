@@ -19,3 +19,11 @@ references:
 ##############################
 MODULE_OPTIONS="--bin --lib --pkgconfig"
 ##############################
+
+# No release tarball of this version, so configure has to be generated. xz's
+# autogen.sh then builds translated man pages with po4a and exits non-zero when
+# the tool is absent; upstream documents --no-po4a for exactly that.
+function Configure() {
+  ./autogen.sh --no-po4a
+  ./configure --prefix="$INSTALLROOT"
+}
