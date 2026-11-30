@@ -1,7 +1,7 @@
 package: tbb
 description: Intel Threading Building Blocks parallel programming library
-version: "v2021.5.0"
-tag: v2021.5.0
+version: "2023.2.0"
+tag: "v%(version)s"
 source: https://github.com/uxlfoundation/oneTBB
 requires:
   - CMake
