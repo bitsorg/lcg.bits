@@ -21,15 +21,19 @@ MODULE_OPTIONS="--bin"
 function Prepare() {
   rsync -av --delete --exclude '**/.git' --delete-excluded "${SOURCEDIR}"/ ./
   # bits stores the raw tarball when strip-level detection fails; extract manually.
-  local tgz="C50-2.07.tar.gz"
+  local tgz="${PKGNAME}-${PKGVERSION}.tar.gz"
   if [ -f "${tgz}" ]; then
-    local prefix
-    prefix=$(tar tzf "${tgz}" | head -1 | cut -d/ -f1)
-    if tar tzf "${tgz}" | grep -q "^${prefix}/"; then
-      tar xzf "${tgz}" --strip-components=1
-    else
-      tar xzf "${tgz}"
-    fi
+    # List once into a variable: `tar tzf | head -1` lets head close the pipe and
+    # tar dies of SIGPIPE, which the recipe's pipefail turns into a failed
+    # assignment. It races on the listing's size, so it passed for years.
+    local listing first prefix
+    listing=$(tar tzf "${tgz}")
+    first=${listing%%$'\n'*}
+    prefix=${first%%/*}
+    case $'\n'"${listing}" in
+      *$'\n'"${prefix}"/*) tar xzf "${tgz}" --strip-components=1 ;;
+      *)                    tar xzf "${tgz}" ;;
+    esac
     rm -f "${tgz}"
   fi
   # Makefile: remove csh dependency (not available on modern systems)
