@@ -25,5 +25,8 @@ function Configure() {
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DCMAKE_BUILD_TYPE=Release \
+    `# Declares a cmake_minimum_required below the floor CMake 4 accepts;` \
+    `# 1.0.9 is the newest release and lcgcmake pins it too.` \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DEIGEN3_INCLUDE_DIR="${EIGEN_ROOT}/include/eigen3"
 }
