@@ -24,7 +24,8 @@ MODULE_OPTIONS="--inc"
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
 ##############################
 function Make() {
-  make ${JOBS:+-j $JOBS}
+  # Header-only: nothing to compile, and CMakeRecipe configures out of source,
+  # so a bare `make` here ran in the source copy where there is no makefile.
   mkdir -p "$INSTALLROOT/include/umesimd"
   # Header-only install: copy the source tree but drop the downloaded archive and bits'
   # extraction/patch sentinels (else they land in the install tree). Archive patterns are
