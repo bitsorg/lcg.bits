@@ -1,6 +1,6 @@
 package: armadillo
 description: Armadillo C++ linear algebra library with MATLAB-like API
-version: "11.4.2"
+version: "15.6.0"
 source: https://gitlab.com/conradsnicta/armadillo-code
 tag: "%(version)s"
 sources:
