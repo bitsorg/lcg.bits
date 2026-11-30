@@ -23,6 +23,9 @@ function Configure() {
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
       -DCMAKE_BUILD_TYPE=Release \
+    `# cmake_minimum_required(VERSION 2.8) at line 1, and 5.09.03 is the newest` \
+    `# release (lcgcmake is a patch behind at 5.09.00), so nothing to move to.` \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
     `# Build for the native macOS arch. The old hardcoded x86_64 fails on Apple` \
     `# Silicon: the Fortran compiler targets arm64, so CMake aborts on the` \
