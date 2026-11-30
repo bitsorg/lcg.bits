@@ -1,10 +1,11 @@
 package: double_conversion
 description: double-conversion fast binary-decimal floating-point conversions
-version: "3.1.5"
+version: "3.4.0"
 source: https://github.com/google/double-conversion
 tag: "v%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/double-conversion-3.1.5.tar.gz
+  # The tarball spells the name with a hyphen, so %(name)s does not fit.
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/double-conversion-%(version)s.tar.gz
 requires:
   - CMake
 build_requires:
