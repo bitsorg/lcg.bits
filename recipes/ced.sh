@@ -1,7 +1,7 @@
 package: ced
 description: CED (CEDViewer Event Display) for ILC experiments
-version: "01.10"
-tag: "v01-10"
+version: "01.10.02"
+tag: "v01-10-02"
 source: https://github.com/iLCSoft/CED.git
 requires:
   - CMake
