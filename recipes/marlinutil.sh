@@ -1,7 +1,7 @@
 package: marlinutil
 description: MarlinUtil utility library for Marlin processors
-version: "01.18.02"
-tag: "v01-18-02"
+version: "01.18.03"
+tag: "v01-18-03"
 source: https://github.com/iLCSoft/MarlinUtil.git
 requires:
   - CMake
