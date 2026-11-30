@@ -11,6 +11,7 @@ sources:
 requires:
   - CMake
   - Boost
+  - jsonmcpp
   - OpenSSL
   - libxml2
   - uuid
@@ -40,11 +41,12 @@ function Configure() {
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
       -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_INSTALL_LIBDIR=lib \
-      -DEMBEDDED_LIBCURL=OFF \
       ${OPENSSL_ROOT:+-DOPENSSL_ROOT_DIR="$OPENSSL_ROOT"} \
       ${BOOST_ROOT:+-DBOOST_ROOT="$BOOST_ROOT"} \
       ${UUID_ROOT:+-DUUID_LIBRARY="$UUID_ROOT/lib/libuuid.$libuuid_ext"} \
       ${UUID_ROOT:+-DUUID_INCLUDE_DIR="$UUID_ROOT/include"} \
-    -DDAVIX_TESTS=OFF \
-    -DEMBEDDED_RAPIDJSON=ON
+      `# 0.9.0 does find_package(nlohmann_json REQUIRED); the pool calls that` \
+      `# package jsonmcpp, so point CMake at it as root.sh does.` \
+      ${JSONMCPP_ROOT:+-Dnlohmann_json_ROOT="$JSONMCPP_ROOT"} \
+    -DDAVIX_TESTS=OFF
 }
