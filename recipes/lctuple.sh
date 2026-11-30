@@ -1,7 +1,7 @@
 package: lctuple
 description: LCTuple Marlin processor writing ROOT ntuples from LCIO
-version: "01.14"
-tag: "v01-14"
+version: "01.14.01"
+tag: "v01-14-01"
 source: https://github.com/iLCSoft/LCTuple.git
 requires:
   - CMake
