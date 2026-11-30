@@ -1,7 +1,7 @@
 package: forwardtracking
 description: Forward tracking algorithm Marlin processor for ILC
-version: "01.14.02"
-tag: "v01-14-02"
+version: "01.15"
+tag: "v01-15"
 source: https://github.com/iLCSoft/ForwardTracking.git
 requires:
   - CMake
