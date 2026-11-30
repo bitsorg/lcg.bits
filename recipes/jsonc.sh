@@ -1,10 +1,11 @@
 package: jsonc
 description: jsonc JSON with comments C library
-version: "0.17"
+version: "0.19"
 source: https://github.com/json-c/json-c
 tag: "json-c-%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/json-c-0.17.tar.gz
+  # The tarball spells the name with a hyphen, so %(name)s does not fit.
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/json-c-%(version)s.tar.gz
 requires:
   - CMake
 build_requires:
