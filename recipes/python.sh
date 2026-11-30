@@ -1,9 +1,10 @@
 package: Python
 description: CPython interpreter and standard library
-version: "3.13.16"
+version: "3.14.10"
 source: https://github.com/python/cpython
 tag: "v%(version)s"
-# bits upgrade: no tarball of 3.13.16, built from the git tag
+# Built from the git tag. An lcgpackages tarball of 3.14.10 does exist
+# (3.13.16's did not), so the sources: block below could be enabled.
 # sources:
 #   - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tgz
 build_requires:
@@ -56,8 +57,8 @@ function PostInstall() {
   # Build backends pip needs without build isolation (ensurepip has no setuptools
   # since 3.12), pinned for a reproducible Python: the recipes' versions where
   # there is one. pytest comes from its own recipe.
-  preload="setuptools==80.10.2 wheel==0.45.1 hatchling==1.28.0 hatch-vcs==0.5.0
-           hatch-fancy-pypi-readme==25.1.0 flit==4.1.0 flit_core==4.1.0 PyYAML==6.0.2"
+  preload="setuptools==84.1.0 wheel==0.46.2 hatchling==1.28.0 hatch-vcs==0.5.0
+           hatch-fancy-pypi-readme==25.1.0 flit==3.12.0 flit_core==3.12.0 PyYAML==6.0.3"
   env LD_LIBRARY_PATH="${INSTALLROOT}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" \
     "$INSTALLROOT/bin/python3" -m pip install $preload
 }

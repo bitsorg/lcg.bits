@@ -1,7 +1,7 @@
 package: PyYAML
 description: PyYAML YAML parser and emitter for Python
-version: "6.0.2"
-tag: "6.0.2"
+version: "6.0.3"
+tag: "6.0.3"
 requires:
   - Python
 build_requires:
