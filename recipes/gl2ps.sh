@@ -1,10 +1,12 @@
 package: gl2ps
 description: GL2PS OpenGL to PostScript/SVG/PDF rendering library
-version: "1.4.2"
+version: "1.4.3"
 source: https://gitlab.onelab.info/gl2ps/gl2ps
-tag: "v%(version)s"
-sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tgz
+# Upstream tags are gl2ps_1_4_3, not v1.4.3, so tag: is spelled out.
+tag: "gl2ps_1_4_3"
+# lcgpackages has no 1.4.3 tgz, so this builds the git tag.
+# sources:
+#   - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tgz
 requires:
   - CMake
   - zlib
