@@ -25,6 +25,9 @@ function Configure() {
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD"                          \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
       -G Ninja                            \
+      `# 4.3.5 calls cmake_minimum_required(VERSION 2.8.12) at line 7, inside an` \
+      `# if/else after project(); it is still the newest release, as lcgcmake has.` \
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.5  \
       -DENABLE_WS=OFF                     \
       -DBUILD_TESTS=OFF                   \
       -DCMAKE_INSTALL_LIBDIR=lib          \
