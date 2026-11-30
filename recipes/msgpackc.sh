@@ -1,9 +1,10 @@
 package: msgpackc
 description: MessagePack C/C++ serialization library
-version: "3.2.0"
-tag: "3.2.0"
+version: "9.0.0"
+tag: "9.0.0"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/msgpack-c-cpp-3.2.0.tar.gz
+  # The tarball is named for the C++ release line, not %(name)s.
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/msgpack-c-cpp-%(version)s.tar.gz
 requires:
   - CMake
 build_requires:
