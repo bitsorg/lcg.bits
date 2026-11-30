@@ -1,6 +1,6 @@
 package: snappy
-description: python-snappy Python bindings for Google's Snappy compression
-version: "1.1.7"
+description: Snappy fast compression/decompression library
+version: "1.2.2"
 source: https://github.com/google/snappy
 tag: "%(version)s"
 sources:
@@ -29,5 +29,7 @@ function Configure() {
     -DCMAKE_C_FLAGS="-fPIC" \
     -DCMAKE_CXX_FLAGS="-fPIC" \
     -DSNAPPY_BUILD_TESTS=OFF \
+    `# 1.2.x builds benchmarks by default, which need google/benchmark.` \
+    -DSNAPPY_BUILD_BENCHMARKS=OFF \
     -DBUILD_SHARED_LIBS=ON
 }
