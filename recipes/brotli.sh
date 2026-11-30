@@ -1,11 +1,10 @@
 package: brotli
 description: Brotli lossless data compression algorithm and Python bindings
-version: "1.0.10"
+version: "1.2.1"
 source: https://github.com/google/brotli
 tag: "v%(version)s"
-# bits upgrade: no tarball of 1.0.8, built from the git tag
-# sources:
-#   - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
+sources:
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 requires:
   - CMake
 build_requires:
