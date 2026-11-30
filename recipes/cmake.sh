@@ -15,7 +15,10 @@ prefer_system_check: |
   # $current_version must stay unquoted: `cmake --version` prints three lines, so
   # the value carries newlines and word-splitting is what feeds sort -V a single
   # version. Quoting it makes the check fail for every version.
-  type cmake && verge 4.0.0 $current_version && verle 4.99.99 $current_version
+  # bits prepends REQUESTED_VERSION, so the bounds follow version: on their own.
+  # Accept a system cmake of the same major that is at least what we pin.
+  type cmake && verge "$REQUESTED_VERSION" $current_version \
+             && verle "${REQUESTED_VERSION%%.*}.99.99" $current_version
 
 build_requires:
   - bits-recipe-tools
