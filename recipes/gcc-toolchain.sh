@@ -5,7 +5,6 @@ tag: v14.2.0-alice2
 source: https://gitlab.cern.ch/bits/gcc-toolchain
 prepend_path:
   "LD_LIBRARY_PATH": "$GCC_TOOLCHAIN_ROOT/lib64"
-  "PATH": "$GCC_TOOLCHAIN_ROOT/libexec/bin"
 build_requires:
   - "autotools:(slc6|slc7)"
   - yacc-like
@@ -53,7 +52,6 @@ prefer_system_check: |
   #endif
   EOF
 env:
-  CCACHE_CONFIGPATH: "$GCC_TOOLCHAIN_ROOT/etc/ccache.conf"
   # Highest C++ standard this compiler supports, as a bare number for downstream
   # recipes (-DCMAKE_CXX_STANDARD=$CXXSTD). Source builds record it in etc/cxxstd;
   # on prefer_system that's absent, so probe g++/c++ directly. No '%' or '"' chars.
@@ -246,12 +244,10 @@ EOF
     ln -sf ccache $INSTALLROOT/libexec/ccache/bin/g++
     ln -sf ccache $INSTALLROOT/libexec/ccache/bin/cc
     ln -sf ccache $INSTALLROOT/libexec/ccache/bin/c++
-    # Notice how we configure CCACHE to work, but then
-    # disable so that users need to export CCACHE_DISABLE=false
-    # to actually have it working.
+    # Disabled: export CCACHE_DISABLE=false to use it. No cache_dir: the default
+    # (~/.cache/ccache), not one in this read-only package or the build's work dir.
     mkdir -p $INSTALLROOT/libexec/ccache/etc
     cat > $INSTALLROOT/libexec/ccache/etc/ccache.conf <<EOF
-cache_dir=$WORK_DIR/TMP/ccache/$ARCHITECTURE
 disable=true
 EOF
   popd
@@ -369,5 +365,9 @@ set GCC_TOOLCHAIN_ROOT \$::env(BASEDIR)/GCC-Toolchain/\$version
 prepend-path LD_LIBRARY_PATH \$GCC_TOOLCHAIN_ROOT/lib
 prepend-path LD_LIBRARY_PATH \$GCC_TOOLCHAIN_ROOT/lib64
 prepend-path PATH \$GCC_TOOLCHAIN_ROOT/bin
+# The ccache wrappers (gcc, g++, cc, c++) come first: their configuration says disabled
+# (ccache's built-in path is the build's, gone once relocated). A ccache of your own
+# reads it too; CCACHE_DISABLE=false (or CCACHE_NODISABLE=1) turns it on.
 prepend-path PATH \$GCC_TOOLCHAIN_ROOT/libexec/ccache/bin
+setenv CCACHE_CONFIGPATH \$GCC_TOOLCHAIN_ROOT/libexec/ccache/etc/ccache.conf
 EoF
