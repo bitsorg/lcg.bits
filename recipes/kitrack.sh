@@ -1,7 +1,7 @@
 package: kitrack
 description: KiTrack combinatorial track finder for ILC
-version: "01.10.01"
-tag: "v01-10-01"
+version: "01.11"
+tag: "v01-11"
 source: https://github.com/iLCSoft/KiTrack.git
 requires:
   - CMake
