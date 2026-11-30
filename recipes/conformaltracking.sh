@@ -1,7 +1,7 @@
 package: conformaltracking
 description: Conformal tracking algorithm for CLIC detector studies
-version: "01.12"
-tag: "v01-12"
+version: "01.13"
+tag: "v01-13"
 source: https://github.com/iLCSoft/ConformalTracking.git
 requires:
   - CMake
