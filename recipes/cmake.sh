@@ -1,6 +1,6 @@
 package: CMake
 description: Cross-platform build system generator
-version: "3.30.6"
+version: "4.4.3"
 sbom: tool
 source: https://gitlab.kitware.com/cmake/cmake
 tag: "v%(version)s"
