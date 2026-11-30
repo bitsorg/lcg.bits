@@ -49,6 +49,9 @@ function Configure() {
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
       -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+    `# rapidjson is CMAKE_MINIMUM_REQUIRED(VERSION 2.8) at line 1 and has had no` \
+    `# release since v1.1.0 (2016), which lcgcmake also pins.` \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DRAPIDJSON_BUILD_DOC=OFF \
     -DRAPIDJSON_BUILD_EXAMPLES=OFF \
     -DRAPIDJSON_BUILD_TESTS=OFF
