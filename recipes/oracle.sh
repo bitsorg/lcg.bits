@@ -19,8 +19,14 @@ redistributable: binaries
 MODULE_OPTIONS=""
 ##############################
 function Prepare() {
-  local ora_arch; ora_arch="linux.$(bits_arch_select x64 arm64)"
-  local tgz="${PKGNAME}-${PKGVERSION}-${ora_arch}.tar.gz"
+  # The mirror serves the client as oracle-<version>-linux64.tar.gz; the
+  # "linux.x64" this used to ask for is not a name it answers. Only x86_64 is
+  # published, so say so rather than emit an opaque 404.
+  if [ "$(bits_arch_select x86_64 other)" != x86_64 ]; then
+    echo "oracle: the mirror publishes no aarch64 client tarball" >&2
+    return 1
+  fi
+  local tgz="${PKGNAME}-${PKGVERSION}-linux64.tar.gz"
   curl -fSL "https://lcgpackages.web.cern.ch/tarFiles/sources/${tgz}" -o "${tgz}"
   tar xzf "${tgz}"
   rm -f "${tgz}"
