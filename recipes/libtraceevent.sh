@@ -23,16 +23,20 @@ function Make() {
   make ${JOBS:+-j $JOBS}
 }
 function MakeInstall() {
-  make ${JOBS:+-j $JOBS} DESTDIR=$INSTALLROOT install
+  # Upstream puts the .pc in pkg-config's own first search dir, which is
+  # /usr/lib64/pkgconfig on EL but a multiarch path on Debian; pin it under the
+  # prefix instead, so the lib64 move below carries it along. DESTDIR is
+  # prepended to pkgconfig_dir, and the Makefile declares it with ?=.
+  make ${JOBS:+-j $JOBS} DESTDIR=$INSTALLROOT \
+    pkgconfig_dir=/usr/local/lib64/pkgconfig install
   mv -f $INSTALLROOT/usr/local/lib64  $INSTALLROOT/
   mv -f $INSTALLROOT/usr/local/include $INSTALLROOT/
   # fix pkg-config paths
   perl -i -pe "s@/usr/local@$INSTALLROOT@" \
-    $INSTALLROOT/usr/lib64/pkgconfig/libtraceevent.pc
+    $INSTALLROOT/lib64/pkgconfig/libtraceevent.pc
   perl -i -pe "s@lib64@lib@" \
-    $INSTALLROOT/usr/lib64/pkgconfig/libtraceevent.pc
+    $INSTALLROOT/lib64/pkgconfig/libtraceevent.pc
   # perf expects libtraceevent in lib; keep lib64 for plugin discovery
-  mv -f $INSTALLROOT/usr/lib64/pkgconfig $INSTALLROOT/lib64
   ln -sf $INSTALLROOT/lib64 $INSTALLROOT/lib
   rm -rf $INSTALLROOT/usr
 }
