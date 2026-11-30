@@ -21,6 +21,11 @@ patches:
 MODULE_OPTIONS="--bin --lib"
 ##############################
 function Configure() {
+  # log4cpp's CMakeLists.txt has no cmake_minimum_required at all, which CMake 4
+  # rejects (CMP0000). Supply one in the private source copy; guarded so it stays
+  # correct if upstream ever adds the command.
+  grep -qiE '^[[:space:]]*cmake_minimum_required' "$BITS_CMAKE_SRC/CMakeLists.txt" ||
+    sed -i '1i cmake_minimum_required(VERSION 3.5)' "$BITS_CMAKE_SRC/CMakeLists.txt"
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
