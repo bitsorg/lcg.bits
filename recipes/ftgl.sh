@@ -26,6 +26,9 @@ function Configure() {
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
       -DCMAKE_BUILD_TYPE=Release \
+    `# ftgl is CMAKE_MINIMUM_REQUIRED(VERSION 2.8) at line 1 and dead upstream` \
+    `# since 2.4.0 (2018), so there is no release to move to.` \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_CXX_STANDARD=17 \
     -DCMAKE_CXX_FLAGS=-fpermissive
 }
