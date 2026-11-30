@@ -1,6 +1,6 @@
 package: RooUnfold
 description: RooUnfold unfolding framework for HEP distributions
-version: "3.0.5"
+version: "3.1.0"
 source: https://gitlab.cern.ch/RooUnfold/RooUnfold
 tag: "v%(version)s"
 sources:
