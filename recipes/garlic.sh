@@ -1,7 +1,7 @@
 package: garlic
 description: GARLIC Geant4-based calorimeter photon veto simulation
-version: "03.01"
-tag: "v03-01"
+version: "03.02"
+tag: "v03-02"
 source: https://github.com/iLCSoft/Garlic.git
 requires:
   - CMake
