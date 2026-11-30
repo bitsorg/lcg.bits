@@ -1,7 +1,7 @@
 package: marlintrk
 description: MarlinTrk track fitting framework for Marlin
-version: "02.09.02"
-tag: "v02-09-02"
+version: "02.10"
+tag: "v02-10"
 source: https://github.com/iLCSoft/MarlinTrk.git
 requires:
   - CMake
