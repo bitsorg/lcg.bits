@@ -30,6 +30,9 @@ function Configure() {
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
       -DCMAKE_BUILD_TYPE=Release \
+    `# Declares a cmake_minimum_required below the floor CMake 4 accepts;` \
+    `# 2.2.2 is the newest release and lcgcmake pins it too.` \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_CXX_FLAGS="$CXXFLAGS" \
     -DREGISTER_INSTALL_PREFIX=OFF \
     -DREGISTER_BUILD_DIR=OFF \
