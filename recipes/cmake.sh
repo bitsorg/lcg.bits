@@ -12,7 +12,6 @@ prefer_system_check: |
   verge() { [[  "$1" = "$(echo -e "$1\n$2" | sort -V | head -n1)" ]]; }
   verle() { [[  "$1" = "$(echo -e "$1\n$2" | sort -V -r | head -n1)" ]]; }
   current_version=$(cmake --version | sed -e 's/.* //' | cut -d. -f1,2,3)
-  echo bits_system_replace: cmake"$current_version"
   # $current_version must stay unquoted: `cmake --version` prints three lines, so
   # the value carries newlines and word-splitting is what feeds sort -V a single
   # version. Quoting it makes the check fail for every version.
