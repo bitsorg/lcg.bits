@@ -7,6 +7,7 @@ sources:
   - https://lcgpackages.web.cern.ch/tarFiles/sources/msgpack-c-cpp-%(version)s.tar.gz
 requires:
   - CMake
+  - Boost
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
