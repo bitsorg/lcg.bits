@@ -1,7 +1,7 @@
 package: cedviewer
 description: CEDViewer Marlin processor for ILC event display
-version: "01.21"
-tag: "v01-21"
+version: "01.22"
+tag: "v01-22"
 source: https://github.com/iLCSoft/CEDViewer.git
 requires:
   - CMake
