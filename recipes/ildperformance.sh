@@ -1,7 +1,7 @@
 package: ildperformance
 description: ILDPerformance ILC detector performance study package
-version: "01.12.01"
-tag: "v01-12-01"
+version: "01.13"
+tag: "v01-13"
 source: https://github.com/iLCSoft/ILDPerformance.git
 requires:
   - CMake
