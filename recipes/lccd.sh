@@ -1,7 +1,7 @@
 package: lccd
 description: LCCD (Linear Collider Conditions Data) library
-version: "01.05.03"
-tag: "v01-05-03"
+version: "01.06"
+tag: "v01-06"
 source: https://github.com/iLCSoft/lccd.git
 requires:
   - CMake
