@@ -20,3 +20,8 @@ references:
 ##############################
 MODULE_OPTIONS="--bin --lib --pkgconfig --cmake"
 ##############################
+# Declares a cmake_minimum_required below the floor CMake 4 accepts and there
+# is nothing newer upstream. Export rather than -D: this recipe keeps
+# CMakeRecipe's default Configure.
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+##############################
