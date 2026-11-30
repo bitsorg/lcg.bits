@@ -1,7 +1,7 @@
 package: kaltest
 description: KalTest Kalman-filter track fit library
-version: "02.05.02"
-tag: "v02-05-02"
+version: "02.06"
+tag: "v02-06"
 source: https://github.com/iLCSoft/KalTest.git
 requires:
   - CMake
