@@ -30,6 +30,8 @@ function Configure() {
     -DFLATBUFFERS_BUILD_FLATLIB=ON \
     -DFLATBUFFERS_BUILD_FLATC=ON \
     -DFLATBUFFERS_BUILD_TESTS=OFF \
-    -Wno-int-conversion \
-    -Wno-unused-but-set-variable
+    `# These are compiler flags, not cmake's own -W<category> options, which` \
+    `# CMake 4.4 validates and rejects. int-conversion is C-only in GCC.` \
+    -DCMAKE_C_FLAGS="${CFLAGS:+$CFLAGS }-Wno-int-conversion -Wno-unused-but-set-variable" \
+    -DCMAKE_CXX_FLAGS="${CXXFLAGS:+$CXXFLAGS }-Wno-unused-but-set-variable"
 }
