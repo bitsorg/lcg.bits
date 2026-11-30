@@ -4,6 +4,7 @@ version: "1.28.0"
 tag: "1.28.0"
 requires:
   - Python
+  - packaging
   - pluggy
   - tomli
   - pathspec

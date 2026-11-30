@@ -4,6 +4,8 @@ version: "8.2.0"
 tag: "8.2.0"
 requires:
   - Python
+  - packaging
+  - setuptools
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
