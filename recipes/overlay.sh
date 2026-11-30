@@ -1,7 +1,7 @@
 package: overlay
 description: overlay custom package overlay/patching utility
-version: "00.23.01"
-tag: "v00-23-01"
+version: "00.24"
+tag: "v00-24"
 source: https://github.com/iLCSoft/Overlay.git
 requires:
   - CMake
