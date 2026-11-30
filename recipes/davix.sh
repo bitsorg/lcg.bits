@@ -1,9 +1,11 @@
 package: Davix
 description: High-performance HTTP/WebDAV/S3/cloud storage I/O library
-version: "0.8.10"
+version: "0.9.0"
 source: https://github.com/cern-fts/davix
 mem_per_job: 1024
-tag: "v%(version)s"
+# Upstream tags are R_0_9_0, not v0.9.0; only the tarball below is
+# normally used, but a wrong tag: would break a fallback clone.
+tag: "R_0_9_0"
 sources:
   - https://lcgpackages.web.cern.ch/tarFiles/sources/davix-%(version)s.tar.gz
 requires:
