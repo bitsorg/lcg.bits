@@ -24,6 +24,10 @@ patches:
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+# Its cmake declares a cmake_minimum_required below the
+# floor CMake 4 accepts. Export, not -D: a nested cmake never sees -D.
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+##############################
 function Configure() {
   # macOS: the EPOS Fortran objects in CRMC's shared libraries reference sibling
   # model routines resolved only when CRMC loads them together; the two-level

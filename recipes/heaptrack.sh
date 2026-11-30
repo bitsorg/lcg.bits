@@ -29,6 +29,10 @@ patches:
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+# A bundled 3rdparty project declares a cmake_minimum_required below the
+# floor CMake 4 accepts. Export, not -D: a nested cmake never sees -D.
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+##############################
 function Configure() {
   # The interpret tool needs system elfutils (libdw/libelf); add system pkg-config
   # dirs so FindElfutils sees libdw.pc, and CMAKE_SYSTEM_PREFIX_PATH=/usr below

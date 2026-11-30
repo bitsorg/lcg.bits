@@ -20,6 +20,10 @@ license: LicenseRef-MCFM
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+# handyG and qd, built as sub-projects, declare a cmake_minimum_required below the
+# floor CMake 4 accepts. Export, not -D: a nested cmake never sees -D.
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+##############################
 # macOS: not ported (qcdloop needs GCC quadmath vs libc++ for CXX_Interface). Gated
 # off to an empty package; consumers gate "mcfm:(?!osx)".
 ##############################
