@@ -1,7 +1,7 @@
 package: pybind11
 description: pybind11 header-only C++11→Python binding library
-version: "2.11.1"
-tag: "2.11.1"
+version: "3.1.0"
+tag: "3.1.0"
 requires:
   - Python
 build_requires:

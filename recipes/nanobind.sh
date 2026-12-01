@@ -1,7 +1,7 @@
 package: nanobind
 description: nanobind lightweight C++/Python binding library
-version: "2.10.2"
-tag: "2.10.2"
+version: "3.0.1"
+tag: "3.0.1"
 requires:
   - Python
   - CMake
