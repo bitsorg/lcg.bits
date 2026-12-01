@@ -1,9 +1,11 @@
 package: mysql
 description: MySQL relational database server and client libraries
-version: "11.4.13"
-tag: "11.4.13"
+version: "12.3.3"
+tag: "12.3.3"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/mariadb-10.11.16.tar.gz
+  # version: IS the MariaDB version, as in lcgcmake. It disagreed with the
+  # tarball before this commit: 11.4.13 declared, 10.11.16 fetched.
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/mariadb-%(version)s.tar.gz
 requires:
   - CMake
   - Boost
