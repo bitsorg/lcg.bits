@@ -60,6 +60,10 @@ function Make() {
   # install step).
   local _libs="-L${INSTALLROOT}/lib -L$PWD/lib ${MPFR_ROOT:+-L${MPFR_ROOT}/lib} ${GMP_ROOT:+-L${GMP_ROOT}/lib}"
   local _blas="${BLAS_ROOT:+-L${BLAS_ROOT}/lib} -lopenblas"
+  # Mongoose's "make default" runs ./bin/demo after linking it, and that needs
+  # libsuitesparseconfig at run time. It sits in the source tree's lib/ until the
+  # install step, which -L covers for linking but not for loading.
+  export LD_LIBRARY_PATH="$PWD/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
   make ${JOBS:+-j $JOBS} ${CC:+CC=$CC} ${_inc:+CFLAGS="$_inc"} ${_libs:+LDFLAGS="$_libs"}
   make ${JOBS:+-j $JOBS} install ${CC:+CC=$CC} ${_inc:+CFLAGS="$_inc"} ${_libs:+LDFLAGS="$_libs"} \
     INSTALL_LIB=$INSTALLROOT/lib \
