@@ -1,6 +1,6 @@
 package: qulacs
 description: Qulacs fast quantum circuit simulator for Python
-version: "0.6.4.1"
+version: "0.6.14"
 source: https://github.com/qulacs/qulacs
 tag: "v%(version)s"
 sources:
