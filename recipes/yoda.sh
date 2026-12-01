@@ -1,10 +1,10 @@
 package: yoda
 description: YODA (Yet more Objects for Data Analysis) histogram library
-version: "2.1.2"
+version: "2.1.4"
 source: https://github.com/hepcedar/yoda
 tag: "v%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/YODA-2.1.2.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/YODA-%(version)s.tar.gz
 requires:
   - Python
   - ROOT
@@ -20,6 +20,8 @@ build_requires:
   # CPython C API and don't compile against Python >= 3.12.
   - cython
 license: GPL-3.0-or-later
+patches:
+  - "yoda-2.1.4.patch:version=2.1.4"
 ---
 #!/bin/bash -e
 ##############################
