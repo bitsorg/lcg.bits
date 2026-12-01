@@ -1,6 +1,6 @@
 package: proj
 description: PROJ cartographic projections and coordinate transformations
-version: "9.6.0"
+version: "9.9.0"
 source: https://github.com/OSGeo/proj.4
 tag: "%(version)s"
 sources:

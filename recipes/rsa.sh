@@ -1,6 +1,6 @@
 package: rsa
 description: rsa pure-Python RSA cryptography implementation
-version: "4.7"
+version: "4.9.1"
 source: https://github.com/sybrenstuvel/python-rsa
 tag: "version-%(version)s"
 #sources:

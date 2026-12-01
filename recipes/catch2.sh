@@ -1,6 +1,6 @@
 package: Catch2
 description: Modern C++ unit-testing framework
-version: "3.7.1"
+version: "3.16.1"
 source: https://github.com/catchorg/Catch2
 tag: "v%(version)s"
 sources:

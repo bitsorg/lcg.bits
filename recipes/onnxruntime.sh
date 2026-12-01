@@ -1,6 +1,6 @@
 package: onnxruntime
 description: ONNX Runtime cross-platform ML model inference engine
-version: "1.24.4"
+version: "1.31.1"
 source: https://github.com/microsoft/onnxruntime
 tag: "v%(version)s"
 sources:

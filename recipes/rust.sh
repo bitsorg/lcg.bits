@@ -1,6 +1,6 @@
 package: rust
 description: Rust systems programming language toolchain
-version: "1.94.1"
+version: "1.100.0"
 source: https://github.com/rust-lang/rust
 tag: "%(version)s"
 sources:

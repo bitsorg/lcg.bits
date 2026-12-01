@@ -1,6 +1,6 @@
 package: postgresql
 description: PostgreSQL open-source relational database system
-version: "17.11"
+version: "17.12"
 # git build disabled: needs submodule/monorepo (or non-git SCM) handling in the build body first.
 # source: https://git.postgresql.org/git/postgresql.git
 sources:

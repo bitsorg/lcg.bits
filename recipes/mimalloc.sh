@@ -1,6 +1,6 @@
 package: mimalloc
 description: mimalloc compact high-performance memory allocator (Microsoft)
-version: "3.2.6"
+version: "3.7.1"
 source: https://github.com/microsoft/mimalloc
 tag: "v%(version)s"
 sources:

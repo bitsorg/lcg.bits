@@ -1,6 +1,6 @@
 package: swig
 description: SWIG interface compiler connecting C/C++ with scripting languages
-version: "4.4.0"
+version: "4.5.1"
 sbom: tool
 source: https://github.com/swig/swig
 tag: "v%(version)s"

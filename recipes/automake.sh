@@ -1,6 +1,6 @@
 package: automake
 description: GNU Automake Makefile generator
-version: "1.18.1"
+version: "1.20"
 sbom: tool
 source: https://git.savannah.gnu.org/git/automake.git
 tag: "v%(version)s"
