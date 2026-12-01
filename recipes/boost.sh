@@ -1,10 +1,12 @@
 package: Boost
 description: Boost C++ portable peer-reviewed libraries
-version: "1.91.0"
+version: "1.92.0"
 mem_per_job: 1024
-tag: "1.91.0"
+tag: "1.92.0"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/boost_1_91_0.tar.gz
+  # Underscored upstream name: %(version)s cannot produce 1_92_0, so this one
+  # moves by hand on every bump. lcgcmake keeps a separate variable for it.
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/boost_1_92_0.tar.gz
 requires:
   - CMake
   - Python
