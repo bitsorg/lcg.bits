@@ -1,6 +1,6 @@
 package: gdal
 description: GDAL Geospatial Data Abstraction Library Python bindings
-version: "3.11.0"
+version: "3.13.3"
 source: https://github.com/OSGeo/gdal
 mem_per_job: 1500
 tag: "v%(version)s"

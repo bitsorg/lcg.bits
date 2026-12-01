@@ -1,6 +1,6 @@
 package: libgit2
 description: libgit2 portable C implementation of Git core
-version: "1.8.6"
+version: "1.9.7"
 source: https://github.com/libgit2/libgit2
 tag: "v%(version)s"
 # bits upgrade: no tarball of 1.8.6, built from the git tag

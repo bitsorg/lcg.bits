@@ -1,9 +1,9 @@
 package: VecGeom
 description: Vectorized geometry library for particle-transport simulations
-version: "2.0.0"
+version: "2.2.1"
 mem_per_job: 2048
 mem_utilisation: 0.85
-tag: "v2.0.0"
+tag: "v2.2.1"
 source: https://gitlab.cern.ch/VecGeom/VecGeom.git
 requires:
   - CMake
