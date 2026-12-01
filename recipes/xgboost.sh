@@ -1,7 +1,7 @@
 package: xgboost
 description: XGBoost scalable distributed gradient boosting library
-version: "2.1.3"
-tag: "2.1.3"
+version: "3.4.2"
+tag: "3.4.2"
 sources:
   - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 requires:

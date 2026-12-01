@@ -1,6 +1,6 @@
 package: acts
 description: ACTS track reconstruction framework for HEP experiments
-version: "26.0.0"
+version: "48.5.0"
 source: https://github.com/acts-project/acts
 mem_per_job: 2500
 mem_utilisation: 0.85
