@@ -1,7 +1,7 @@
 package: epos4
 description: EPOS4 hadronic interaction and heavy-ion event generator
-version: "4.0.3.atlas1"
-tag: "4.0.3.atlas1"
+version: "4.0.3.atlas3"
+tag: "4.0.3.atlas3"
 sources:
   # Upstream tarball is named for the base version (4.0.3); the ".atlas1" suffix is
   # only the LCG version label, not part of the filename (lcgcmake author=4.0.3,
