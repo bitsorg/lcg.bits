@@ -1,6 +1,6 @@
 package: giflib
 description: GIF image format library
-version: "5.2.2"
+version: "6.1.3"
 source: https://gitlab.com/oskarriv/giflib
 tag: "v%(version)s"
 sources:
