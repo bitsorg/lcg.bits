@@ -50,24 +50,20 @@ MODULE_OPTIONS="--bin --lib"
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
 ##############################
 function Make() {
-  # Disable GPU/CUDA in CHOLMOD: 5.10.1 GPU source has typos (addUpateOnDevice)
-  # and a wrong cudaStream_t pointer level that break compilation when CUDA
-  # headers are present. Anchor on -DGPU_BLAS (may sit in indented ifeq blocks).
-  find . -name "*.mk" -print0 | xargs -0 perl -i -pe 's/ *-DGPU_BLAS//g'
-  local _inc="${MPFR_ROOT:+-I${MPFR_ROOT}/include} ${GMP_ROOT:+-I${GMP_ROOT}/include}"
-  # -L$PWD/lib: modules link -lsuitesparseconfig from the source tree's lib/, which
-  # our LDFLAGS override would otherwise drop (INSTALLROOT/lib is empty until the
-  # install step).
-  local _libs="-L${INSTALLROOT}/lib -L$PWD/lib ${MPFR_ROOT:+-L${MPFR_ROOT}/lib} ${GMP_ROOT:+-L${GMP_ROOT}/lib}"
-  local _blas="${BLAS_ROOT:+-L${BLAS_ROOT}/lib} -lopenblas"
-  # Mongoose's "make default" runs ./bin/demo after linking it, and that needs
-  # libsuitesparseconfig at run time. It sits in the source tree's lib/ until the
-  # install step, which -L covers for linking but not for loading.
-  export LD_LIBRARY_PATH="$PWD/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-  make ${JOBS:+-j $JOBS} ${CC:+CC=$CC} ${_inc:+CFLAGS="$_inc"} ${_libs:+LDFLAGS="$_libs"}
-  make ${JOBS:+-j $JOBS} install ${CC:+CC=$CC} ${_inc:+CFLAGS="$_inc"} ${_libs:+LDFLAGS="$_libs"} \
+  # lcgcmake builds this with BUILD_COMMAND <VOID> and only `make install`:
+  # that builds and installs the libraries without the demos and tests, so the
+  # demo targets - which want a runtime library path, and link CUDA - are never
+  # built at all. It also passes the paths through LIBRARY_PATH and CPATH, which
+  # gcc honours, instead of overriding CFLAGS/LDFLAGS that the modules' own
+  # makefiles already populate.
+  export LIBRARY_PATH="$INSTALLROOT/lib${BLAS_ROOT:+:$BLAS_ROOT/lib}${MPFR_ROOT:+:$MPFR_ROOT/lib}${GMP_ROOT:+:$GMP_ROOT/lib}${LIBRARY_PATH:+:$LIBRARY_PATH}"
+  export CPATH="$INSTALLROOT/include${MPFR_ROOT:+:$MPFR_ROOT/include}${GMP_ROOT:+:$GMP_ROOT/include}${CPATH:+:$CPATH}"
+  # CUDA=no is ours, not lcgcmake's: a host nvcc in /usr/bin makes
+  # SuiteSparse_config.mk set CUDA_PATH=/usr, and CHOLMOD then links
+  # /usr/lib64/libcudart.so, an EL path. lcgcmake's builders have no nvcc.
+  make CUDA=no ${JOBS:+-j $JOBS} install ${CC:+CC=$CC} \
     INSTALL_LIB=$INSTALLROOT/lib \
     INSTALL_INCLUDE=$INSTALLROOT/include \
-    BLAS="$_blas" LAPACK="$_blas"
+    BLAS=-lopenblas LAPACK=-lopenblas
 }
 function MakeInstall() { true; }
