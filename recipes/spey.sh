@@ -1,15 +1,16 @@
 package: spey
 description: spey smooth inference for reinterpretation (HEP)
-version: "0.2.5"
+version: "0.2.7"
 source: https://github.com/SpeysideHEP/spey
 tag: "v%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/spey-v0.2.5.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/spey-v%(version)s.tar.gz
 requires:
   - Python
   - numpy
   - scipy
   - autograd
+  - joblib
   - semantic_version
   - tqdm
   - requests
@@ -19,8 +20,6 @@ build_requires:
 license: MIT
 references:
   - pkg:pypi/spey@%(version)s
-patches:
-  - spey-0.2.5.patch
 ---
 #!/bin/bash -e
 ##############################
