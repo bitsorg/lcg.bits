@@ -1,6 +1,6 @@
 package: podio
 description: Plain Old Data I/O library for HEP event data models
-version: "01.07"
+version: "01.10"
 source: https://github.com/AIDASoft/podio
 mem_per_job: 1500
 tag: "v%(version)s"

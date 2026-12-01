@@ -1,6 +1,6 @@
 package: hdf5
 description: HDF5 hierarchical data format library for large datasets
-version: "2.2.0"
+version: "2.3.0"
 source: https://github.com/HDFGroup/hdf5
 tag: "hdf5-%(version)s"
 sources:

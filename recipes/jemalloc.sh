@@ -1,6 +1,6 @@
 package: jemalloc
 description: jemalloc general-purpose scalable memory allocator
-version: "5.3.0"
+version: "5.4.0"
 source: https://github.com/jemalloc/jemalloc
 tag: "%(version)s"
 sources:

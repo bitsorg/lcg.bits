@@ -1,6 +1,6 @@
 package: cfitsio
 description: CFITSIO C library for reading and writing FITS files
-version: "4.6.3"
+version: "4.7.0"
 source: https://github.com/HEASARC/cfitsio
 tag: "v%(version)s"
 sources:

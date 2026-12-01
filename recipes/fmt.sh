@@ -1,6 +1,6 @@
 package: fmt
 description: Modern C++ string formatting library ({fmt})
-version: "12.1.0"
+version: "12.2.1"
 source: https://github.com/fmtlib/fmt
 tag: "%(version)s"
 sources:
