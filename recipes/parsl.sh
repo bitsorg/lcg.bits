@@ -1,7 +1,7 @@
 package: parsl
 description: Parsl parallel scripting library for Python
-version: "2026.01.05"
-tag: "2026.01.05"
+version: "2026.11.2"
+tag: "2026.11.2"
 requires:
   - typeguard
   - ipyparallel
@@ -14,6 +14,10 @@ requires:
   - psutil
   - mpi4py
   - typing_extensions
+  - filelock
+  - pyzmq
+  - setproctitle
+  - sortedcontainers
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

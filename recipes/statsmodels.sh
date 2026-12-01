@@ -1,7 +1,7 @@
 package: statsmodels
 description: statsmodels statistical models and tests for Python
-version: "0.14.5"
-tag: "0.14.5"
+version: "0.15.0"
+tag: "0.15.0"
 requires:
   - Python
   - numpy
@@ -13,6 +13,7 @@ requires:
   - nose
   - ipython
   - packaging
+  - formulaic
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
