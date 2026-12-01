@@ -1,7 +1,7 @@
 package: cma
 description: CMA-ES covariance matrix adaptation evolution strategy optimizer
-version: "3.4.0"
-tag: "3.4.0"
+version: "4.4.4"
+tag: "4.4.4"
 requires:
   - Python
   - numpy
