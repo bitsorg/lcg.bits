@@ -1,6 +1,6 @@
 package: Qt6
 description: Qt6 cross-platform application and UI framework
-version: "6.8.3"
+version: "6.11.2"
 mem_per_job: 1500
 tag: "6.8.3"
 sources:
@@ -43,8 +43,6 @@ build_requires:
 license: LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
 references:
   - cpe:2.3:a:qt:qt:%(version)s
-patches:
-  - Qt6-6.8.3.patch
 ---
 #!/bin/bash -e
 ##############################
