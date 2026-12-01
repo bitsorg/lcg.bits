@@ -1,7 +1,7 @@
 package: requests_oauthlib
 description: requests-oauthlib OAuthlib support for the requests library
-version: "1.2.0"
-tag: "1.2.0"
+version: "2.0.0"
+tag: "2.0.0"
 requires:
   - Python
   - requests

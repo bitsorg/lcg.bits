@@ -1,7 +1,7 @@
 package: rpds_py
 description: rpds-py Python bindings for Rust persistent data structures
-version: "0.29.0"
-tag: "0.29.0"
+version: "2026.6.3"
+tag: "2026.6.3"
 requires:
   - Python
 build_requires:

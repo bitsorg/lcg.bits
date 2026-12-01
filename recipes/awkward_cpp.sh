@@ -1,7 +1,7 @@
 package: awkward_cpp
 description: awkward-cpp compiled components for Awkward Array
-version: "52"
-tag: "52"
+version: "59"
+tag: "59"
 requires:
   - numpy
   - pytest_runner

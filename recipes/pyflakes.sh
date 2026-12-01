@@ -1,7 +1,7 @@
 package: pyflakes
 description: pyflakes passive checker for Python programs
-version: "3.4.0"
-tag: "3.4.0"
+version: "4.1.0"
+tag: "4.1.0"
 requires:
   - Python
 build_requires:

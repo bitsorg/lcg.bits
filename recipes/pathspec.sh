@@ -1,7 +1,7 @@
 package: pathspec
 description: pathspec utility library for pattern matching file paths
-version: "0.11.1"
-tag: "0.11.1"
+version: "1.1.1"
+tag: "1.1.1"
 requires:
   - Python
 build_requires:

@@ -1,7 +1,7 @@
 package: param
 description: Param declarative data classes with parameter typing
-version: "1.13.0"
-tag: "1.13.0"
+version: "2.4.2"
+tag: "2.4.2"
 requires:
   - Python
 build_requires:

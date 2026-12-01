@@ -1,7 +1,7 @@
 package: particle
 description: Particle HEP particle data from PDG in Python
-version: "0.26.0"
-tag: "0.26.0"
+version: "1.0.0"
+tag: "1.0.0"
 requires:
   - Python
   - hatchling

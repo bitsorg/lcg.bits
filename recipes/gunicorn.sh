@@ -1,7 +1,7 @@
 package: gunicorn
 description: Gunicorn Python WSGI HTTP Server for UNIX
-version: "23.0.0"
-tag: "23.0.0"
+version: "27.0.1"
+tag: "27.0.1"
 requires:
   - Python
   - packaging

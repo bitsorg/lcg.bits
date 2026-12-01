@@ -1,7 +1,7 @@
 package: redis
 description: redis-py Python client for Redis
-version: "4.4.4"
-tag: "4.4.4"
+version: "8.2.0"
+tag: "8.2.0"
 requires:
   - Python
   - async_timeout

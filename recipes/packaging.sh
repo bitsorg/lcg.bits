@@ -1,7 +1,7 @@
 package: packaging
 description: packaging Python packaging utilities (version, tags...)
-version: "24.2"
-tag: "24.2"
+version: "26.3"
+tag: "26.3"
 requires:
   - Python
 build_requires:
