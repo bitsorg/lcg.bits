@@ -1,7 +1,7 @@
 package: yarl
 description: yarl yet another URL library for Python
-version: "1.18.3"
-tag: "1.18.3"
+version: "1.25.1"
+tag: "1.25.1"
 requires:
   - Python
   - idna

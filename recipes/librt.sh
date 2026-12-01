@@ -1,7 +1,7 @@
 package: librt
 description: POSIX realtime extensions library (part of glibc)
-version: "0.7.8"
-tag: "0.7.8"
+version: "0.16.0"
+tag: "0.16.0"
 requires:
   - Python
 build_requires:

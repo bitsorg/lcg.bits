@@ -1,7 +1,7 @@
 package: cramjam
 description: cramjam Python bindings for multiple compression algorithms
-version: "2.11.0"
-tag: "2.11.0"
+version: "2.13.0"
+tag: "2.13.0"
 requires:
   - rust
   - Python

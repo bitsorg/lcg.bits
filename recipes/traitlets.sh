@@ -1,7 +1,7 @@
 package: traitlets
 description: traitlets typed Python attributes with observability
-version: "5.14.3"
-tag: "5.14.3"
+version: "5.15.1"
+tag: "5.15.1"
 requires:
   - Python
   - six

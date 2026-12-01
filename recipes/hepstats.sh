@@ -1,7 +1,7 @@
 package: hepstats
 description: hepstats modelling and fitting statistics utilities (HEP)
-version: "0.9.2"
-tag: "0.9.2"
+version: "0.10.0"
+tag: "0.10.0"
 requires:
   - Python
   - asdf

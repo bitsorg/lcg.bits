@@ -1,7 +1,7 @@
 package: wrapt
 description: wrapt transparent function wrapper and decorator utility
-version: "1.16.0"
-tag: "1.16.0"
+version: "1.17.3"
+tag: "1.17.3"
 requires:
   - Python
 build_requires:

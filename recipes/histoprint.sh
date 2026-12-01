@@ -1,7 +1,7 @@
 package: histoprint
 description: histoprint pretty histogram printing in the terminal
-version: "2.6.0"
-tag: "2.6.0"
+version: "2.7.1"
+tag: "2.7.1"
 requires:
   - Python
   - uhi

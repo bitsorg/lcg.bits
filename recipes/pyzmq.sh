@@ -1,7 +1,7 @@
 package: pyzmq
 description: PyZMQ Python bindings for ZeroMQ
-version: "27.1.0"
-tag: "27.1.0"
+version: "27.2.0"
+tag: "27.2.0"
 requires:
   - Python
   - zeromq

@@ -1,7 +1,7 @@
 package: pluggy
 description: pluggy plugin and hook calling mechanism for Python
-version: "1.5.0"
-tag: "1.5.0"
+version: "1.7.0"
+tag: "1.7.0"
 requires:
   - Python
   - setuptools_scm

@@ -1,7 +1,7 @@
 package: requests
 description: Requests elegant HTTP library for Python
-version: "2.33.0"
-tag: "2.33.0"
+version: "2.34.2"
+tag: "2.34.2"
 requires:
   - Python
   - charset_normalizer

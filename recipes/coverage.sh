@@ -1,7 +1,7 @@
 package: coverage
 description: coverage.py code coverage measurement for Python
-version: "7.14.1"
-tag: "7.14.1"
+version: "7.17.5"
+tag: "7.17.5"
 requires:
   - Python
 build_requires:

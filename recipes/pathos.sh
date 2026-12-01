@@ -1,7 +1,7 @@
 package: pathos
 description: pathos multiprocessing and parallel map for Python
-version: "0.2.3"
-tag: "0.2.3"
+version: "0.3.5"
+tag: "0.3.5"
 requires:
   - Python
   - six

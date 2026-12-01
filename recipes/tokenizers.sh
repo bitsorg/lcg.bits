@@ -1,7 +1,7 @@
 package: tokenizers
 description: Hugging Face Tokenizers fast tokenization library (Rust)
-version: "0.22.1"
-tag: "0.22.1"
+version: "0.23.3"
+tag: "0.23.3"
 requires:
   - Python
   - huggingface_hub

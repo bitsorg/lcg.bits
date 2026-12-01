@@ -1,7 +1,7 @@
 package: svgpathtools
 description: svgpathtools tools for SVG path data manipulation
-version: "1.6.1"
-tag: "1.6.1"
+version: "1.8.0"
+tag: "1.8.0"
 requires:
   - Python
   - numpy

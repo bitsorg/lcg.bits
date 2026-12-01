@@ -1,7 +1,7 @@
 package: tornado
 description: Tornado scalable async network library for Python
-version: "6.5.9"
-tag: "6.5.9"
+version: "6.6.1"
+tag: "6.6.1"
 requires:
   - Python
   - certifi

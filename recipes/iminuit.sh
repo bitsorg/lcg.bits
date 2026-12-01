@@ -1,7 +1,7 @@
 package: iminuit
 description: iminuit Minuit2 minimizer Python interface
-version: "2.32.0"
-tag: "2.32.0"
+version: "2.33.0"
+tag: "2.33.0"
 requires:
   - Python
   - numpy

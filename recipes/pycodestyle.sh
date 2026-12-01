@@ -1,7 +1,7 @@
 package: pycodestyle
 description: pycodestyle Python style guide checker (PEP 8)
-version: "2.14.0"
-tag: "2.14.0"
+version: "2.15.0"
+tag: "2.15.0"
 requires:
   - Python
 build_requires:

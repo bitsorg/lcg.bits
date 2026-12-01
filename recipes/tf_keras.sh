@@ -1,7 +1,7 @@
 package: tf_keras
 description: tf-keras official Keras for TensorFlow 2
-version: "2.20.1"
-tag: "2.20.1"
+version: "2.21.0"
+tag: "2.21.0"
 requires:
   - Python
   - tensorflow

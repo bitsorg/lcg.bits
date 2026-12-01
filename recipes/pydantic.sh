@@ -1,7 +1,7 @@
 package: pydantic
 description: Pydantic data validation using Python type annotations
-version: "2.13.3"
-tag: "2.13.3"
+version: "2.14.4"
+tag: "2.14.4"
 requires:
   - Python
   - pydantic_core

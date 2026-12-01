@@ -1,7 +1,7 @@
 package: astroid
 description: astroid Python AST framework used by pylint
-version: "4.0.2"
-tag: "4.0.2"
+version: "4.3.4"
+tag: "4.3.4"
 requires:
   - Python
   - lazy_object_proxy

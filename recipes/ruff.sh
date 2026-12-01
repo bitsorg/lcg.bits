@@ -1,8 +1,8 @@
 package: ruff
 description: Ruff extremely fast Python linter and formatter (Rust-based)
-version: "0.15.17"
+version: "0.17.6"
 sbom: tool
-tag: "0.15.17"
+tag: "0.17.6"
 requires:
   - rust
   - Python

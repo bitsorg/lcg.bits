@@ -1,8 +1,8 @@
 package: memray
 description: memray memory profiler for Python
-version: "1.19.3"
+version: "1.20.0"
 sbom: tool
-tag: "1.19.3"
+tag: "1.20.0"
 requires:
   - Python
   # libunwind is Linux-oriented (GNU stack unwinding) and is disabled on

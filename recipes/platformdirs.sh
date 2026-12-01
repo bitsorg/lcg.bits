@@ -1,7 +1,7 @@
 package: platformdirs
 description: platformdirs get appropriate platform directories
-version: "4.3.6"
-tag: "4.3.6"
+version: "4.14.5"
+tag: "4.14.5"
 requires:
   - Python
   - setuptools_scm

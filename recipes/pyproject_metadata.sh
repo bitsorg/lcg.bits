@@ -1,7 +1,7 @@
 package: pyproject_metadata
 description: pyproject_metadata - metadata reader/writer for Python's pyproject.toml
-version: "0.11.0"
-tag: "0.11.0"
+version: "0.12.1"
+tag: "0.12.1"
 requires:
   - Python
   - packaging

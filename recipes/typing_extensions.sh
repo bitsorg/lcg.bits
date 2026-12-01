@@ -1,7 +1,7 @@
 package: typing_extensions
 description: typing-extensions backport of Python typing module additions
-version: "4.15.0"
-tag: "4.15.0"
+version: "4.16.0"
+tag: "4.16.0"
 requires:
   - Python
 build_requires:

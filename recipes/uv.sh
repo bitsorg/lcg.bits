@@ -1,7 +1,7 @@
 package: uv
 description: uv extremely fast Python package installer and resolver (Rust-based)
-version: "0.11.21"
-tag: "0.11.21"
+version: "0.13.10"
+tag: "0.13.10"
 requires:
   - rust
   - Python

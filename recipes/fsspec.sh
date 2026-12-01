@@ -1,7 +1,7 @@
 package: fsspec
 description: fsspec filesystem interfaces for Python
-version: "2026.6.0"
-tag: "2026.6.0"
+version: "2026.9.0"
+tag: "2026.9.0"
 requires:
   - Python
   - panel

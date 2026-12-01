@@ -1,7 +1,7 @@
 package: click
 description: Click composable command line interface toolkit for Python
-version: "8.3.1"
-tag: "8.3.1"
+version: "8.4.2"
+tag: "8.4.2"
 requires:
   - Python
 build_requires:

@@ -1,7 +1,7 @@
 package: fpdf2
 description: fpdf2 minimalist PDF creation library for Python
-version: "2.7.9"
-tag: "2.7.9"
+version: "2.9.0"
+tag: "2.9.0"
 requires:
   - Python
   - defusedxml

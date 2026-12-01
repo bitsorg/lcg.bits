@@ -1,7 +1,7 @@
 package: distlib
 description: distlib low-level Python packaging library
-version: "0.3.9"
-tag: "0.3.9"
+version: "0.4.4"
+tag: "0.4.4"
 requires:
   - Python
 build_requires:

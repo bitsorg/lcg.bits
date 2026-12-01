@@ -1,7 +1,7 @@
 package: aiohappyeyeballs
 description: aiohappyeyeballs Happy Eyeballs async TCP connector
-version: "2.4.4"
-tag: "2.4.4"
+version: "2.7.1"
+tag: "2.7.1"
 requires:
   - Python
 build_requires:

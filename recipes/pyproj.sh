@@ -1,7 +1,7 @@
 package: pyproj
 description: pyproj Python interface to PROJ cartographic library
-version: "3.7.1"
-tag: "3.7.1"
+version: "3.8.0"
+tag: "3.8.0"
 requires:
   - Python
   - proj

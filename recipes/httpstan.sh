@@ -1,7 +1,7 @@
 package: httpstan
 description: httpstan HTTP-based interface to Stan statistical models
-version: "4.13.0"
-tag: "4.13.0"
+version: "4.17.0"
+tag: "4.17.0"
 requires:
   - Python
   - wheel

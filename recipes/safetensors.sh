@@ -1,7 +1,7 @@
 package: safetensors
 description: safetensors simple, safe format for storing tensors
-version: "0.7.0"
-tag: "0.7.0"
+version: "0.8.0"
+tag: "0.8.0"
 requires:
   - Python
   # optional: tensorflow, torch, numpy
