@@ -1,7 +1,7 @@
 package: tensorflow
 description: TensorFlow open-source machine learning framework (Google)
-version: "2.20.0"
-tag: "2.20.0"
+version: "2.22.0"
+tag: "2.22.0"
 requires:
   - Python
   - numpy
