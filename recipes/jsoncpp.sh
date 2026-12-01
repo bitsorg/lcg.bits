@@ -1,6 +1,6 @@
 package: jsoncpp
 description: JsonCpp JSON parser and generator for C++
-version: "1.9.3"
+version: "1.9.8"
 source: https://github.com/open-source-parsers/jsoncpp
 tag: "%(version)s"
 sources:

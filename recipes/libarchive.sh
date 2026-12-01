@@ -1,6 +1,6 @@
 package: libarchive
 description: Multi-format archive and compression library
-version: "3.8.7"
+version: "3.8.11"
 source: https://github.com/libarchive/libarchive
 tag: "v%(version)s"
 sources:

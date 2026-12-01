@@ -1,6 +1,6 @@
 package: pip
 description: pip the Python package installer
-version: "26.2"
+version: "26.2.2"
 source: https://github.com/pypa/pip
 tag: "%(version)s"
 #sources:

@@ -1,6 +1,6 @@
 package: LCIO
 description: Linear Collider I/O event data model and persistence library
-version: "02.23.02"
+version: "02.23.04"
 source: https://github.com/iLCSoft/LCIO
 tag: "v%(version)s"
 sources:
