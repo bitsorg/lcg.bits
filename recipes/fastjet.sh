@@ -1,12 +1,12 @@
 package: fastjet
 description: FastJet package for jet finding in particle physics
-version: "3.5.1"
+version: "3.5.3"
 source: https://github.com/fastjet/fastjet
 tag: "v%(version)s"
 sources:
   - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 patches:
-  - fastjet-3.5.1-SharedPtr-gcc15.patch
+  - fastjet-SharedPtr-gcc15.patch
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
