@@ -1,7 +1,7 @@
 package: jl_ijulia
 description: IJulia Julia kernel for Jupyter notebooks
-version: "1.29.0"
-tag: "1.29.0"
+version: "1.34.4"
+tag: "1.34.4"
 requires:
   - julia
 build_requires:
@@ -26,7 +26,7 @@ function Make() {
   mkdir -p "$JUPYTER_DATA_DIR"
   julia -e '
     import Pkg
-    Pkg.add(Pkg.PackageSpec(name="IJulia", version="1.29.0"))
+    Pkg.add(Pkg.PackageSpec(name="IJulia", version="'"$PKGVERSION"'"))
     Pkg.precompile()
   '
 }
