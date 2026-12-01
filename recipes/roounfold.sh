@@ -12,6 +12,8 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: BSD-3-Clause
+patches:
+  - RooUnfold-3.1.0.patch
 ---
 #!/bin/bash -e
 ##############################

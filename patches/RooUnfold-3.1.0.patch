@@ -1,0 +1,58 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -17,7 +17,7 @@ mark_as_advanced(VERSION_MAJOR VERSION_MINOR)
+ set(CMAKE_BUILD_TYPE Debug)
+ # set(CMAKE_BUILD_TYPE Release)
+
+-find_package( ROOT COMPONENTS Tree  Matrix Hist RIO MathCore Physics RooFitCore RooFit RooFitJSONInterface HistFactory Graf Postscript Gpad XMLParser)
++find_package( ROOT COMPONENTS Tree  Matrix Hist RIO MathCore Physics RooFitCore RooFit RooFitHS3 HistFactory Graf Postscript Gpad XMLParser)
+
+ option (RooUnfoldGenerateCMakeConfig "generate a RooUnfoldConfig.cmake file for dependency tracking with other packages" OFF)
+ # See https://cmake.org/cmake/help/latest/policy/CMP0077.html
+--- a/cmake/source.cmake
++++ b/cmake/source.cmake
+@@ -13,5 +13,5 @@ file(GLOB RooUnfoldUnitTests test/*.cxx)
+
+ # for installing header files in separate (sub)directories
+-file(GLOB RooUnfoldHeadersOnly ${ROOUNFOLD_HEADER_DIR}/*.h)
++file(GLOB RooUnfoldHeadersOnly ${ROOUNFOLD_HEADER_DIR}/*.h ${ROOUNFOLD_HEADER_DIR}/*.tpp)
+ file(GLOB TUnfoldHeaders ${ROOUNFOLD_HEADER_DIR}/RooUnfold/TUnfold/*.h)
+
+--- a/src/RooFitUnfold.cxx
++++ b/src/RooFitUnfold.cxx
+@@ -250,15 +250,6 @@ void RooUnfoldFunc::printMetaArgs(std::ostream &os) const
+    return this->_unfolding->response()->Htruth()->func()->printMetaArgs(os);
+ }
+
+-RooAbsArg::CacheMode RooUnfoldFunc::canNodeBeCached() const
+-{
+-   return this->_unfolding->response()->Htruth()->func()->canNodeBeCached();
+-}
+-
+-void RooUnfoldFunc::setCacheAndTrackHints(RooArgSet &arg)
+-{
+-   this->_unfolding->response()->Htruth()->func()->setCacheAndTrackHints(arg);
+-}
+ TObject *RooUnfoldFunc::clone(const char *newname) const
+ {
+    //! produce a clone (deep copy) of this object
+@@ -1021,7 +1012,7 @@
+ 
+    // Convert the JSON configuration to a string
+    std::stringstream ss;
+-   ss << root;
++   root.writeJSON(ss);
+    return ss.str();
+ }
+ 
+--- a/src/RooFitUnfold.h
++++ b/src/RooFitUnfold.h
+@@ -220,9 +220,6 @@ public:
+    virtual Double_t
+    analyticalIntegralWN(Int_t code, const RooArgSet *normSet, const char *rangeName = 0) const override;
+    virtual void printMetaArgs(std::ostream &os) const override;
+-   virtual RooAbsArg::CacheMode canNodeBeCached() const override;
+-   virtual void setCacheAndTrackHints(RooArgSet &) override;
+-
+    virtual Bool_t redirectServersHook(const RooAbsCollection &newServerList, Bool_t mustReplaceAll, Bool_t nameChange,
+                                       Bool_t isRecursive) override;
