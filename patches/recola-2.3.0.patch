@@ -1,0 +1,10 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -253,6 +253,7 @@ message(STATUS "Model file library path: ${MODELFILE_LIBRARY_PATH}")
+ message(STATUS "Model file include path: ${MODELFILE_INCLUDE_DIR}")
+ message(STATUS "Model file version exact: ${modelfile_VERSION}")
+ target_link_libraries (${RECOLA_LIBRARY} ${MODELFILE_LIBRARY_PATH})
++target_link_libraries (${RECOLANOMODEL_LIBRARY} ${MODELFILE_LIBRARY_PATH})
+ 
+ ###########
+ #  otter  #

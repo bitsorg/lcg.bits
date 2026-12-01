@@ -1,10 +1,10 @@
 package: recola
 description: RECOLA recursive one-loop amplitude generator
-version: "2.2.4.atlas1"
+version: "2.3.0"
 mem_per_job: 1024
-tag: "2.2.4.atlas1"
+tag: "2.3.0"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/recola2-2.2.4.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/recola2-%(version)s.tar.gz
 requires:
   - CMake
   - collier
@@ -14,7 +14,8 @@ build_requires:
   - "GCC-Toolchain:(?!osx)"
 license: GPL-3.0-or-later
 patches:
-  - recola-2.2.4.atlas1.patch
+  - "recola-2.3.0.patch:version=2.3.0"
+  - "recola-2.2.4.atlas1.patch:version=2.2.4.atlas1"
 ---
 #!/bin/bash -e
 ##############################
