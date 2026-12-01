@@ -1,0 +1,29 @@
+--- a/panel/compiler.py	2026-12-02 00:56:52.975002069 +0100
++++ b/panel/compiler.py	2026-12-02 00:56:52.982002069 +0100
+@@ -295,7 +295,7 @@
+                 f.write(response.content)
+         else:
+             content = _rewrite_source_map_url(
+-                response.content.decode('utf-8'), bundle_file
++                response.content.decode('utf-8', 'replace'), bundle_file
+             )
+             with open(filename, 'w', encoding="utf-8") as f:
+                 f.write(content)
+@@ -349,7 +349,7 @@
+                 f.write(content)
+         else:
+             base_url = None if cdn_dir is None else urljoin(cdn_dir, path.lstrip('/'))
+-            content = _rewrite_source_map_url(fobj.read().decode('utf-8'), base_url)
++            content = _rewrite_source_map_url(fobj.read().decode('utf-8', 'replace'), base_url)
+             with open(filename, 'w', encoding="utf-8") as f:
+                 f.write(content)
+     tar_obj.close()
+@@ -388,7 +388,7 @@
+         else:
+             # A zip carries no url per file, so a dangling comment is
+             # stripped rather than repointed.
+-            content = _rewrite_source_map_url(fdata.decode('utf-8'), None)
++            content = _rewrite_source_map_url(fdata.decode('utf-8', 'replace'), None)
+             with open(filename, 'w', encoding="utf-8") as f:
+                 f.write(content)
+     zip_obj.close()

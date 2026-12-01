@@ -1,6 +1,6 @@
 package: panel
 description: Panel high-level app and dashboarding for Python
-version: "1.1.0"
+version: "1.10.0"
 source: https://github.com/holoviz/panel
 tag: "v%(version)s"
 sources:
@@ -27,7 +27,7 @@ build_requires:
   - "GCC-Toolchain:(?!osx)"
 license: BSD-3-Clause
 patches:
-  - panel-1.1.0.patch
+  - "panel-1.10.0.patch:version=1.10.0"
 ---
 #!/bin/bash -e
 ##############################
