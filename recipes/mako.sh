@@ -1,7 +1,7 @@
 package: mako
 description: Mako fast Python template library
-version: "1.4.2"
-tag: "1.4.2"
+version: "1.4.3"
+tag: "1.4.3"
 requires:
   - Python
   - MarkupSafe

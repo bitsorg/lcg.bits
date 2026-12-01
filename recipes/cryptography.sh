@@ -1,7 +1,7 @@
 package: cryptography
 description: "cryptography Python package: cryptographic primitives"
-version: "50.0.0"
-tag: "50.0.0"
+version: "50.0.2"
+tag: "50.0.2"
 requires:
   - Python
   - asn1crypto

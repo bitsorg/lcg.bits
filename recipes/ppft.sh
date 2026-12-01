@@ -1,7 +1,7 @@
 package: ppft
 description: ppft distributed and parallel Python
-version: "1.7.7"
-tag: "1.7.7"
+version: "1.7.8"
+tag: "1.7.8"
 requires:
   - Python
   - dill

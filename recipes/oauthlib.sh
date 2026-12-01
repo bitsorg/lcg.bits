@@ -1,7 +1,7 @@
 package: oauthlib
 description: OAuthlib framework-agnostic OAuth 1 and 2 library
-version: "4.0.0"
-tag: "4.0.0"
+version: "4.0.1"
+tag: "4.0.1"
 requires:
   - Python
   - cryptography

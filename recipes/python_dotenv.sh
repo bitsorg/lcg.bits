@@ -1,7 +1,7 @@
 package: python_dotenv
 description: python-dotenv reads .env files into os.environ
-version: "1.2.2"
-tag: "1.2.2"
+version: "1.2.4"
+tag: "1.2.4"
 requires:
   - Python
 build_requires:

@@ -1,7 +1,7 @@
 package: msgpack
 description: msgpack MessagePack serializer for Python
-version: "1.2.1"
-tag: "1.2.1"
+version: "1.2.4"
+tag: "1.2.4"
 requires:
   - Python
 build_requires:

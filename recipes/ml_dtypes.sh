@@ -1,7 +1,7 @@
 package: ml_dtypes
 description: ml_dtypes ML-specific NumPy dtypes (bfloat16, float8 etc.)
-version: "0.5.1"
-tag: "0.5.1"
+version: "0.5.4"
+tag: "0.5.4"
 requires:
   - Python
   - numpy

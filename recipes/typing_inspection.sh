@@ -1,7 +1,7 @@
 package: typing_inspection
 description: typing-inspection Python typing inspection utilities
-version: "0.4.2"
-tag: "0.4.2"
+version: "0.4.5"
+tag: "0.4.5"
 requires:
   - Python
   - typing_extensions

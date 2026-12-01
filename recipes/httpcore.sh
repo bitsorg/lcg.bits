@@ -1,7 +1,7 @@
 package: httpcore
 description: httpcore minimal HTTP client implementation
-version: "1.0.7"
-tag: "1.0.7"
+version: "1.0.9"
+tag: "1.0.9"
 requires:
   - Python
   - anyio

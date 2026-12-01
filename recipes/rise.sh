@@ -1,7 +1,7 @@
 package: rise
 description: RISE Jupyter/IPython Slideshow extension
-version: "5.7.1"
-tag: "5.7.1"
+version: "5.7.2.dev2"
+tag: "5.7.2.dev2"
 requires:
   - Python
   - notebook

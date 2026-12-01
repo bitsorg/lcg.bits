@@ -1,7 +1,7 @@
 package: matplotlib
 description: Matplotlib comprehensive 2D plotting library for Python
-version: "3.11.0"
-tag: "3.11.0"
+version: "3.11.2"
+tag: "3.11.2"
 requires:
   - Python
   - numpy

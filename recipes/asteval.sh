@@ -1,7 +1,7 @@
 package: asteval
 description: asteval safe mathematical expression evaluator for Python
-version: "1.0.9"
-tag: "1.0.9"
+version: "1.0.10"
+tag: "1.0.10"
 requires:
   - Python
 build_requires:

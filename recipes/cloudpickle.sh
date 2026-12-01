@@ -1,7 +1,7 @@
 package: cloudpickle
 description: cloudpickle extended pickling support for Python objects
-version: "3.1.1"
-tag: "3.1.1"
+version: "3.1.2"
+tag: "3.1.2"
 requires:
   - Python
 build_requires:

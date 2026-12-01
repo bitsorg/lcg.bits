@@ -1,7 +1,7 @@
 package: sqlparse
 description: sqlparse non-validating SQL parser for Python
-version: "0.6.0"
-tag: "0.6.0"
+version: "0.6.1"
+tag: "0.6.1"
 requires:
   - Python
 build_requires:
