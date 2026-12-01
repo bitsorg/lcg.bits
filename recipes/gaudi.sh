@@ -1,11 +1,11 @@
 package: Gaudi
 description: Gaudi software framework for HEP data processing applications
-# v40r4 (lcgcmake master) not LCG_109 v40r2: the HEAD-dev key4hep packages this
-# stack tracks are built against v40r4 upstream, and v40r2 fails to compile them
+# v41r0, lcgcmake dev-base. The GaudiToolbox patch below stays for anyone
+# pinning back to v40r2, which could not compile the key4hep HEAD packages
 # under gcc15 (IInterface cast<> template / Property.h operator=).
-version: "v40r4"
+version: "v41r0"
 mem_per_job: 1500
-tag: "v40r4"
+tag: "v41r0"
 sources:
   - https://gitlab.cern.ch/gaudi/Gaudi/-/archive/%(tag)s/Gaudi-%(tag)s.tar.gz
 license: Apache-2.0
