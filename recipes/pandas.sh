@@ -1,7 +1,7 @@
 package: pandas
 description: pandas data analysis and manipulation library
-version: "2.2.3"
-tag: "2.2.3"
+version: "3.1.1"
+tag: "3.1.1"
 requires:
   - Python
   - setuptools_scm
