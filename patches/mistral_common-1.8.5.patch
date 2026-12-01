@@ -1,5 +1,0 @@
---- a/./pyproject.toml
-+++ b/./pyproject.toml
-@@ -13 +13 @@
--requires-python = ">=3.9.0,<3.14"
-+requires-python = ">=3.9.0,<=3.14"
