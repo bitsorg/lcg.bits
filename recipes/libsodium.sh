@@ -1,6 +1,6 @@
 package: libsodium
 description: libsodium modern cryptography library (NaCl fork)
-version: "1.0.21"
+version: "1.0.22"
 source: https://github.com/jedisct1/libsodium
 tag: "%(version)s"
 sources:
@@ -9,8 +9,6 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: ISC
-patches:
-  - libsodium-1.0.21.patch
 ---
 #!/bin/bash -e
 ##############################
