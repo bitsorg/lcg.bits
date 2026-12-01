@@ -1,6 +1,6 @@
 package: SIO
 description: Simple sequential binary I/O library (Key4hep)
-version: "00.02"
+version: "00.02.01"
 source: https://github.com/iLCSoft/SIO
 tag: "v%(version)s"
 sources:
@@ -12,8 +12,6 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: Apache-2.0
-patches:
-  - SIO-00.02.patch
 ---
 #!/bin/bash -e
 ##############################
