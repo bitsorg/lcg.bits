@@ -16,12 +16,17 @@ build_requires:
 license: MIT
 references:
   - pkg:pypi/qulacs@%(version)s
-patches:
-  - qulacs-0.6.4.1.patch
 ---
 #!/bin/bash -e
 ##############################
 . $(bits-include PythonRecipe)
 ##############################
 MODULE_OPTIONS="--bin --python"
+##############################
+# Upstream defaults to -march=native and probes the build host for SIMD, so a
+# published binary would need the builder's AVX/SVE. setup.py turns these into
+# -DOPT_FLAGS/-DUSE_SIMD, which win over those defaults. QULACS_OPT_FLAGS must
+# stay non-empty: setup.py drops the flag if it is, and -march=native returns.
+export QULACS_OPT_FLAGS="-O3"
+export USE_SIMD="No"
 ##############################
