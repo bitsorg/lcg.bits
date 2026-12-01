@@ -1,7 +1,7 @@
 package: psutil
 description: psutil cross-platform process and system utilities
-version: "5.9.8"
-tag: "5.9.8"
+version: "7.2.2"
+tag: "7.2.2"
 requires:
   - Python
 build_requires:
