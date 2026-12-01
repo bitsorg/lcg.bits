@@ -1,9 +1,9 @@
 package: sqlite
 description: SQLite self-contained SQL database engine library
-version: "3320300"
-tag: "3320300"
+version: "3540100"
+tag: "3540100"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/sqlite-autoconf-3320300.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/sqlite-autoconf-%(version)s.tar.gz
 # Build sqlite as a real LCG external on Linux: ATLAS find_package(SQLite3) via
 # AtlasLCG needs SQLITE_LCGROOT from the lcg-view, and a system /usr/include
 # passed as -isystem breaks libstdc++ #include_next <stdlib.h>. Keep system on osx.
