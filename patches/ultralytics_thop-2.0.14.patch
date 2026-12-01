@@ -1,6 +1,0 @@
---- a/./thop/fx_profile.py
-+++ b/./thop/fx_profile.py
-@@ -4 +4,2 @@
--from distutils.version import LooseVersion
-+#from distutils.version import LooseVersion
-+from looseversion import LooseVersion

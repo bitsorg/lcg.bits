@@ -1,6 +1,6 @@
 package: ultralytics_thop
 description: ultralytics-thop FLOPs/params counting for neural networks
-version: "2.0.14"
+version: "2.2.5"
 source: https://github.com/ultralytics/thop
 tag: "v%(version)s"
 sources:
@@ -16,8 +16,6 @@ build_requires:
 license: MIT
 references:
   - pkg:pypi/ultralytics-thop@%(version)s
-patches:
-  - ultralytics_thop-2.0.14.patch
 ---
 #!/bin/bash -e
 ##############################
