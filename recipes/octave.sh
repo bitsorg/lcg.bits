@@ -1,6 +1,6 @@
 package: octave
 description: GNU Octave high-level language for numerical computation
-version: "10.3.0"
+version: "11.3.0"
 source: https://github.com/gnu-octave/octave
 tag: "v%(version)s"
 sources:

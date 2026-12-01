@@ -1,6 +1,6 @@
 package: cppgsl
 description: Microsoft C++ Guidelines Support Library (GSL) headers
-version: "4.2.0"
+version: "5.0.1"
 source: https://github.com/microsoft/GSL
 tag: "v%(version)s"
 sources:

@@ -1,6 +1,6 @@
 package: regex
 description: Alternative Python regular expression module with advanced features
-version: "2023.5.5"
+version: "2026.7.19"
 source: https://github.com/mrabarnett/mrab-regex
 tag: "v%(version)s"
 sources:
