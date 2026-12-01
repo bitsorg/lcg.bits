@@ -1,7 +1,7 @@
 package: DecayLanguage
 description: DecayLanguage toolkit for decay descriptor parsing (HEP)
-version: "0.20.0"
-tag: "0.20.0"
+version: "1.1.1"
+tag: "1.1.1"
 requires:
   - Python
   - attrs
@@ -12,6 +12,8 @@ requires:
   - pandas
   - particle
   - plumbum
+  - graphviz
+  - hepunits
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

@@ -1,6 +1,6 @@
 package: pytensor
 description: PyTensor library for tensor computations (Theano successor)
-version: "2.36.0"
+version: "3.3.8"
 source: https://github.com/pymc-devs/pytensor
 tag: "rel-%(version)s"
 # bits upgrade: no tarball of 2.36.0, built from the git tag
@@ -16,6 +16,7 @@ requires:
   - numpy
   - scipy
   - typing_extensions
+  - numba
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

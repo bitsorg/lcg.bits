@@ -1,9 +1,10 @@
 package: typeguard
 description: typeguard runtime type checking for Python
-version: "2.13.3"
-tag: "2.13.3"
+version: "4.6.0"
+tag: "4.6.0"
 requires:
   - setuptools_scm
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

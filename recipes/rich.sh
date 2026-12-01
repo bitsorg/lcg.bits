@@ -1,11 +1,12 @@
 package: rich
 description: Rich Python library for rich text and beautiful formatting
-version: "13.9.4"
-tag: "13.9.4"
+version: "15.0.0"
+tag: "15.0.0"
 requires:
   - Python
   - commonmark
   - pygments
+  - markdown_it_py
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

@@ -1,11 +1,12 @@
 package: oracledb
 description: python-oracledb Oracle Database driver for Python
-version: "3.4.2"
-tag: "3.4.2"
+version: "26.2.0"
+tag: "26.2.0"
 requires:
   - Python
   - oracle
   - cryptography
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

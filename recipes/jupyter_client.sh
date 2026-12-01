@@ -1,7 +1,7 @@
 package: jupyter_client
 description: jupyter_client Jupyter protocol client and kernel management
-version: "7.4.9"
-tag: "7.4.9"
+version: "8.9.1"
+tag: "8.9.1"
 requires:
   - Python
   - jupyter_core
@@ -9,6 +9,7 @@ requires:
   - pyzmq
   - python_dateutil
   - tornado
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

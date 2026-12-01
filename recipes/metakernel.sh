@@ -1,13 +1,16 @@
 package: metakernel
 description: MetaKernel base Jupyter kernel with common functionality
-version: "0.30.2"
-tag: "0.30.2"
+version: "1.0.0"
+tag: "1.0.0"
 requires:
   - Python
   - ipython
   - pexpect
   - ipykernel
   - ipyparallel
+  - comm
+  - jedi
+  - jupyter_core
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

@@ -1,13 +1,16 @@
 package: pylhe
 description: pylhe lightweight Python interface to Les Houches Event files
-version: "1.0.1"
-tag: "1.0.1"
+version: "2.1.0"
+tag: "2.1.0"
 requires:
   - Python
   - awkward
   - graphviz_py
   - particle
   - vector
+  - graphviz
+  - h5py
+  - numpy
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
