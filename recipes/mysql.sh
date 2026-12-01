@@ -60,5 +60,8 @@ function Configure() {
     -DWITH_BOOST="$SOURCEDIR/boost" \
     -DWITH_PCRE=bundled \
     -DMYSQL_MAINTAINER_MODE=OFF \
+    `# The bundled columnstore engine declares cmake_minimum_required below` \
+    `# the floor CMake 4 accepts, and we do not need that storage engine.` \
+    -DPLUGIN_COLUMNSTORE=NO \
     ${LZ4_ROOT:+-DCMAKE_C_FLAGS="-I${LZ4_ROOT}/include" -DCMAKE_CXX_FLAGS="-I${LZ4_ROOT}/include"}
 }
