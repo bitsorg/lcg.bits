@@ -1,6 +1,6 @@
 package: arrow
 description: Apache Arrow cross-language columnar in-memory data format
-version: "23.0.1"
+version: "26.0.1"
 # git build disabled: needs submodule/monorepo (or non-git SCM) handling in the build body first.
 # source: https://github.com/apache/arrow
 # tag: "apache-arrow-%(version)s"
@@ -26,6 +26,8 @@ build_requires:
   # the ninja recipe to put the generator on PATH (else CMake can't find Ninja).
   - ninja
 license: Apache-2.0
+patches:
+  - arrow-26.0.1.patch
 references:
   - cpe:2.3:a:apache:arrow:%(version)s
 ---

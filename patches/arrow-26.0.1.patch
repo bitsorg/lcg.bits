@@ -1,0 +1,9 @@
+--- a/cpp/src/arrow/acero/asof_join_node.cc
++++ b/cpp/src/arrow/acero/asof_join_node.cc
+@@ -514,5 +514,5 @@
+     std::unique_ptr<BackpressureControl> backpressure_control =
+         std::make_unique<BackpressureController>(
+-            /*node=*/asof_input, /*output=*/asof_node, backpressure_counter);
++            /*node=*/asof_input, /*output=*/reinterpret_cast<ExecNode*>(asof_node), backpressure_counter);
+     ARROW_ASSIGN_OR_RAISE(auto handler,
+                           BackpressureHandler::Make(low_threshold, high_threshold,
