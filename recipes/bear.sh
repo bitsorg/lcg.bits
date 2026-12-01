@@ -1,20 +1,14 @@
 package: bear
 description: Bear tool that generates a compile_commands.json database
-version: "3.1.5"
+version: "4.1.1"
 sbom: tool
 source: https://github.com/rizsotto/Bear
 tag: "%(version)s"
 sources:
   - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
-requires:
-  - CMake
-  - jsonmcpp
-  - fmt
-  - grpc
-  - spdlog
-# macOS: source Bear from Homebrew. It's a standalone CLI (no consumers), and
-# building from source breaks on the macOS toolchain (grpc/protobuf, spdlog/fmt).
-# brew's 4.1.4 vs pinned 3.1.5 is fine; osx.* gate keeps Linux on the source build.
+# macOS: source Bear from Homebrew. It's a standalone CLI (no consumers) and
+# the Rust build has never been exercised on the macOS toolchain; the osx.*
+# gate keeps Linux on the source build.
 prefer_system: "osx.*"
 homebrew_formula: bear
 prefer_system_check: |
@@ -37,19 +31,25 @@ prefer_system_replacement_specs:
       . $(bits-include HomebrewRecipe)
 build_requires:
   - bits-recipe-tools
+  - rust
   - "GCC-Toolchain:(?!osx)"
 license: GPL-3.0-or-later
 ---
 #!/bin/bash -e
+# Cargo must not write to $HOME: keep the crate cache inside the build dir.
+export CARGO_HOME="${BUILDDIR}/.cargo"
 ##############################
-. $(bits-include CMakeRecipe)
+. $(bits-include MakeRecipe)
 ##############################
 MODULE_OPTIONS="--bin"
 ##############################
-function Configure() {
-  cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
-      -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
-      -DCMAKE_BUILD_TYPE=Release \
-    -DENABLE_UNIT_TESTS=OFF \
-    -DENABLE_FUNC_TESTS=OFF
+# Bear 4 is a Rust workspace. --locked builds the crate versions the tarball's
+# Cargo.lock pins, and the two packages are the ones install.sh consumes - the
+# workspace also holds integration-tests, whose build.rs probes the host.
+function Make() {
+  cargo build --release --locked -p bear -p intercept-preload ${JOBS:+-j $JOBS}
+}
+
+function MakeInstall() {
+  PREFIX="$INSTALLROOT" ./scripts/install.sh
 }
