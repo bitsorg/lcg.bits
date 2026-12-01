@@ -1,12 +1,13 @@
 package: libffi
 description: libffi portable foreign function interface library
-version: "3.4.2"
+version: "3.8.0"
 source: https://github.com/libffi/libffi
 tag: "v%(version)s"
 sources:
   - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
-# macOS: libffi 3.4.2's aarch64 sysv.S fails on Apple's assembler, so source it
-# from Homebrew (libffi) - a very stable low-level lib (the SDK even ships one).
+# macOS: libffi's aarch64 sysv.S failed on Apple's assembler at 3.4.2, so it is
+# sourced from Homebrew (libffi) and has not been built from source here since
+# - a very stable low-level lib (the SDK even ships one).
 # Gated osx.* so Linux keeps building from source below.
 prefer_system: "osx.*"
 homebrew_formula: libffi
