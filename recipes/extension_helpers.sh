@@ -1,9 +1,10 @@
 package: extension_helpers
 description: extension-helpers Python build helpers for compiled extensions
-version: "1.0.0"
-tag: "1.0.0"
+version: "1.4.0"
+tag: "1.4.0"
 requires:
   - Python
+  - tomli
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

@@ -1,8 +1,8 @@
 package: pylint
 description: Pylint Python static code analysis tool
-version: "4.0.5"
+version: "4.1.4"
 sbom: tool
-tag: "4.0.5"
+tag: "4.1.4"
 requires:
   - Python
   - astroid
@@ -11,6 +11,8 @@ requires:
   - tomlkit
   - dill
   - platformdirs
+  - tomli
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

@@ -1,7 +1,7 @@
 package: aiohttp
 description: aiohttp async HTTP client/server framework for asyncio
-version: "3.14.4"
-tag: "3.14.4"
+version: "3.14.5"
+tag: "3.14.5"
 requires:
   - Python
   - aiosignal
@@ -13,6 +13,7 @@ requires:
   - charset_normalizer
   - aiohappyeyeballs
   - propcache
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

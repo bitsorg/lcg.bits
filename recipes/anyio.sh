@@ -1,11 +1,12 @@
 package: anyio
 description: AnyIO asynchronous networking and concurrency library
-version: "4.14.2"
-tag: "4.14.2"
+version: "4.15.1"
+tag: "4.15.1"
 requires:
   - Python
   - idna
   - exceptiongroup
+  - typing_extensions
   # optional:
   # - sniffio
 build_requires:

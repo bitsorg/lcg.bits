@@ -1,7 +1,7 @@
 package: coffea
 description: Coffea Columnar Object Framework For Effective Analysis
-version: "2026.5.0"
-tag: "2026.5.0"
+version: "2026.9.0"
+tag: "2026.9.0"
 requires:
   - bokeh
   - dask
@@ -36,6 +36,9 @@ requires:
   - dask_awkward
   - dask_histogram
   - vector
+  - pydantic
+  - requests
+  - rich
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

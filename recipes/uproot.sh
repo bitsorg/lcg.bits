@@ -1,7 +1,7 @@
 package: uproot
 description: uproot ROOT I/O in pure Python (without CERN ROOT)
-version: "5.7.1"
-tag: "5.7.1"
+version: "5.7.8"
+tag: "5.7.8"
 requires:
   - hatchling
   - numpy
@@ -11,6 +11,8 @@ requires:
   - typing_extensions
   - cramjam
   - pyxxhash
+  - packaging
+  - xxHash
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

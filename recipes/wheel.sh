@@ -1,9 +1,10 @@
 package: wheel
 description: wheel Python built-package format (PEP 427)
-version: "0.46.2"
-tag: "0.46.2"
+version: "0.48.0"
+tag: "0.48.0"
 requires:
   - Python
+  - packaging
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

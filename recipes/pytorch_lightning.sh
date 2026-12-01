@@ -1,7 +1,7 @@
 package: pytorch_lightning
 description: PyTorch Lightning lightweight PyTorch wrapper
-version: "2.5.1.post0"
-tag: "2.5.1.post0"
+version: "2.6.6"
+tag: "2.6.6"
 requires:
   - numpy
   - tqdm
@@ -11,6 +11,7 @@ requires:
   - packaging
   - typing_extensions
   - lightning_utilities
+  - torch
   # optional:
   # - torch
 build_requires:

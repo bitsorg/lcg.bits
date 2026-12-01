@@ -1,7 +1,7 @@
 package: nbclient
 description: nbclient client library for executing Jupyter notebooks
-version: "0.5.3"
-tag: "0.5.3"
+version: "0.11.0"
+tag: "0.11.0"
 requires:
   - Python
   - traitlets
@@ -9,6 +9,7 @@ requires:
   - nbformat
   - async_generator
   - nest_asyncio
+  - jupyter_core
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

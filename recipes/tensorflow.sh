@@ -18,6 +18,16 @@ requires:
   - typing_extensions
   - jax
   - packaging
+  - astunparse
+  - gast
+  - grpcio
+  - h5py
+  - keras
+  - libclang
+  - ml_dtypes
+  - protobuf
+  - requests
+  - termcolor
 # optional:
 # - TensorRT
 build_requires:

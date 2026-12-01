@@ -1,7 +1,7 @@
 package: jax
 description: JAX NumPy on accelerators with autograd and JIT (Google)
-version: "0.10.1"
-tag: "0.10.1"
+version: "0.12.1"
+tag: "0.12.1"
 requires:
   - Python
   - numpy
@@ -11,6 +11,7 @@ requires:
   - typing_extensions
   - jaxlib
   - importlib_metadata
+  - ml_dtypes
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

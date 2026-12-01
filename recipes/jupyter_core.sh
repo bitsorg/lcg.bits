@@ -1,10 +1,11 @@
 package: jupyter_core
 description: jupyter_core base package for Jupyter projects
-version: "5.8.1"
-tag: "5.8.1"
+version: "5.9.1"
+tag: "5.9.1"
 requires:
   - Python
   - traitlets
+  - platformdirs
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

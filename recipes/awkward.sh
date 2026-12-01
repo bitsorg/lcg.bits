@@ -1,7 +1,7 @@
 package: awkward
 description: Awkward Array manipulate jagged/nested arrays like NumPy
-version: "2.9.0"
-tag: "2.9.0"
+version: "2.15.1"
+tag: "2.15.1"
 requires:
   - hatchling
   - numpy
@@ -11,6 +11,7 @@ requires:
   - importlib_metadata
   - packaging
   - typing_extensions
+  - fsspec
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

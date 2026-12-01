@@ -1,9 +1,10 @@
 package: mistune
 description: Mistune fast Markdown parser in pure Python
-version: "3.3.3"
-tag: "3.3.3"
+version: "3.4.0"
+tag: "3.4.0"
 requires:
   - Python
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

@@ -1,7 +1,7 @@
 package: keras_tuner
 description: KerasTuner hyperparameter tuning library for Keras
-version: "1.4.7"
-tag: "1.4.7"
+version: "1.4.8"
+tag: "1.4.8"
 requires:
   - Python
   - packaging
@@ -11,6 +11,8 @@ requires:
   - ipython
   - kt_legacy
   - keras
+  - grpcio
+  - protobuf
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

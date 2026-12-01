@@ -1,10 +1,11 @@
 package: starlette
 description: Starlette lightweight async web framework for Python
-version: "1.3.1"
-tag: "1.3.1"
+version: "1.10.0"
+tag: "1.10.0"
 requires:
   - Python
   - anyio
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

@@ -1,7 +1,7 @@
 package: pytest
 description: pytest simple and powerful Python testing framework
-version: "9.0.3"
-tag: "9.0.3"
+version: "9.2.0"
+tag: "9.2.0"
 requires:
   - Python
   - py
@@ -13,6 +13,8 @@ requires:
   - packaging
   - iniconfig
   - pygments
+  - exceptiongroup
+  - tomli
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

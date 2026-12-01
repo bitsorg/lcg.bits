@@ -1,7 +1,7 @@
 package: accelerate
 description: Hugging Face Accelerate library for distributed/mixed precision training
-version: "1.3.0"
-tag: "1.3.0"
+version: "1.15.0"
+tag: "1.15.0"
 requires:
   - Python
   - numpy
@@ -9,6 +9,8 @@ requires:
   - psutil
   - PyYAML
   - torch
+  - huggingface_hub
+  - safetensors
   # optional:
   # - transformers
 build_requires:

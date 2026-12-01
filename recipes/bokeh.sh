@@ -1,7 +1,7 @@
 package: bokeh
 description: Bokeh interactive visualization library for modern browsers
-version: "3.8.2"
-tag: "3.8.2"
+version: "3.10.1"
+tag: "3.10.1"
 requires:
   - Python
   - PyYAML
@@ -15,6 +15,7 @@ requires:
   - xyzservices
   - contourpy
   - pandas
+  - narwhals
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

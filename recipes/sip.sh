@@ -1,9 +1,11 @@
 package: sip
 description: SIP tool for creating Python bindings for C/C++ libraries
-version: "6.15.3"
-tag: "6.15.3"
+version: "6.17.3"
+tag: "6.17.3"
 requires:
   - Python
+  - packaging
+  - tomli
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

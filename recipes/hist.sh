@@ -1,7 +1,7 @@
 package: hist
 description: Hist powerful histogramming based on boost-histogram
-version: "2.10.1"
-tag: "2.10.1"
+version: "2.12.0"
+tag: "2.12.0"
 requires:
   - Python
   - hatchling
@@ -14,6 +14,8 @@ requires:
   - iminuit
   - mplhep
   - dask
+  - packaging
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

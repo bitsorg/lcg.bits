@@ -1,11 +1,12 @@
 package: autopep8
 description: autopep8 automatic PEP 8 Python code formatter
-version: "2.3.1"
+version: "2.3.2"
 sbom: tool
-tag: "2.3.1"
+tag: "2.3.2"
 requires:
   - Python
   - pycodestyle
+  - tomli
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

@@ -1,7 +1,7 @@
 package: pystan
 description: PyStan Python interface to the Stan probabilistic language
-version: "3.10.0"
-tag: "3.10.0"
+version: "3.14.0"
+tag: "3.14.0"
 requires:
   - Python
   - wheel
@@ -16,6 +16,7 @@ requires:
   - clikit
   - httpstan
   - pysimdjson
+  - orjson
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

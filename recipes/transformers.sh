@@ -1,7 +1,7 @@
 package: transformers
 description: Hugging Face Transformers state-of-the-art NLP models
-version: "5.10.0"
-tag: "5.10.0"
+version: "5.19.0"
+tag: "5.19.0"
 requires:
   - Python
   - tokenizers
@@ -17,6 +17,7 @@ requires:
   - h5py
   - safetensors
   - scikitlearn
+  - typer
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
