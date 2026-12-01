@@ -1,11 +1,11 @@
 package: maven
 description: Apache Maven project management and comprehension tool
-version: "3.8.5"
+version: "3.10.0"
 sbom: tool
 source: https://github.com/apache/maven
 tag: "maven-%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/apache-maven-3.8.5-bin.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/apache-maven-%(version)s-bin.tar.gz
 requires:
   - java
 build_requires:

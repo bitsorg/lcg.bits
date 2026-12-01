@@ -1,10 +1,10 @@
 package: cli11
 description: CLI11 header-only C++11 command-line parser library
-version: "2.4.2"
+version: "2.7.2"
 source: https://github.com/CLIUtils/CLI11
 tag: "v%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/CLI11-2.4.2.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/CLI11-%(version)s.tar.gz
 requires:
   - CMake
 build_requires:

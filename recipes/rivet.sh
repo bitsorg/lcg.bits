@@ -1,11 +1,11 @@
 package: rivet
 description: Rivet Monte Carlo analysis toolkit
-version: "4.1.2"
+version: "4.1.4"
 source: https://github.com/rivet-team/rivet
 mem_per_job: 1500
 tag: "v%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/Rivet-4.1.2.tar.bz2
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/Rivet-%(version)s.tar.bz2
 requires:
   - hepmc3
   - yoda
