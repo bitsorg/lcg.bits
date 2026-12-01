@@ -1,6 +1,6 @@
 package: mistral_common
 description: mistral-common common utilities for Mistral models
-version: "1.8.5"
+version: "1.11.7"
 source: https://github.com/mistralai/mistral-common
 tag: "v%(version)s"
 sources:
