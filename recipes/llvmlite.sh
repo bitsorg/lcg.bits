@@ -1,7 +1,7 @@
 package: llvmlite
 description: llvmlite lightweight LLVM Python bindings for numba
-version: "0.47.0"
-tag: "0.47.0"
+version: "0.50.0"
+tag: "0.50.0"
 requires:
   - Python
   - wheel
