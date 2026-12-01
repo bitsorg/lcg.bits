@@ -1,6 +1,6 @@
 package: h5py
 description: h5py Pythonic interface to HDF5 binary data format
-version: "3.13.0"
+version: "3.16.0"
 source: https://github.com/h5py/h5py
 tag: "%(version)s"
 sources:
@@ -11,6 +11,7 @@ requires:
   - numpy
   - six
   - cython
+  - packaging
   - pkg_config
   - executing
 build_requires:
