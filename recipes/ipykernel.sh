@@ -1,7 +1,7 @@
 package: ipykernel
 description: ipykernel IPython kernel for Jupyter
-version: "6.29.5"
-tag: "6.29.5"
+version: "7.4.0"
+tag: "7.4.0"
 requires:
   - Python
   - debugpy
@@ -10,6 +10,10 @@ requires:
   - jupyter_client
   - tornado
   - matplotlib_inline
+  - jupyter_core
+  - nest_asyncio2
+  - packaging
+  - pyzmq
   # optional:
   # - setuptools
   # - six

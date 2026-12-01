@@ -1,8 +1,8 @@
 package: mypy
 description: mypy optional static type checker for Python
-version: "1.19.1"
+version: "2.4.1"
 sbom: tool
-tag: "1.19.1"
+tag: "2.4.1"
 requires:
   - Python
   - typing_extensions
@@ -10,6 +10,7 @@ requires:
   - tomli
   - pathspec
   - librt
+  - ast_serialize
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

@@ -1,7 +1,7 @@
 package: huggingface_hub
 description: Hugging Face Hub client library for model/dataset download and sharing
-version: "0.35.1"
-tag: "0.35.1"
+version: "2.2.0"
+tag: "2.2.0"
 requires:
   - Python
   - setuptools
@@ -11,6 +11,12 @@ requires:
   - tqdm
   - PyYAML
   - packaging
+  - click
+  - fsspec
+  - hf_xet
+  - httpx2
+  - tomli
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

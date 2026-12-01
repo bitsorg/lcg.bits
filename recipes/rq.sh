@@ -1,11 +1,12 @@
 package: rq
 description: RQ simple Python job queue backed by Redis
-version: "1.10.1"
-tag: "1.10.1"
+version: "3.0.0"
+tag: "3.0.0"
 requires:
   - Python
   - redis
   - click
+  - croniter
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

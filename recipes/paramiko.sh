@@ -1,12 +1,13 @@
 package: paramiko
 description: Paramiko SSHv2 protocol library for Python
-version: "3.4.0"
-tag: "3.4.0"
+version: "5.1.0"
+tag: "5.1.0"
 requires:
   - Python
   - cryptography
   - bcrypt
   - pynacl
+  - invoke
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

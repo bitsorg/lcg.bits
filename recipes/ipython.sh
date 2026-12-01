@@ -1,7 +1,7 @@
 package: ipython
 description: IPython interactive Python shell and kernel
-version: "8.32.0"
-tag: "8.32.0"
+version: "9.19.1"
+tag: "9.19.1"
 requires:
   - Python
   - ptyprocess
@@ -12,6 +12,11 @@ requires:
   - pygments
   - jedi
   - decorator
+  - ipython_pygments_lexers
+  - matplotlib_inline
+  - psutil
+  - stack_data
+  - typing_extensions
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
