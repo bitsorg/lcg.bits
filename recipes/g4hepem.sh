@@ -1,7 +1,7 @@
 package: g4hepem
 description: G4HepEm EM physics tabulation library for Geant4
-version: "20251114"
-tag: "20251114"
+version: "20261106"
+tag: "20261106"
 sources:
   - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 requires:

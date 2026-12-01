@@ -1,6 +1,6 @@
 package: librdkafka
 description: librdkafka high-performance Apache Kafka C/C++ library
-version: "2.11.0"
+version: "2.16.0"
 source: https://github.com/confluentinc/librdkafka
 tag: "v%(version)s"
 sources:

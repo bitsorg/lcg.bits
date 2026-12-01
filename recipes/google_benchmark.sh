@@ -1,6 +1,6 @@
 package: google_benchmark
 description: Google Benchmark C++ micro-benchmarking library
-version: "1.9.5"
+version: "1.10.0"
 source: https://github.com/google/benchmark
 tag: "v%(version)s"
 sources:

@@ -1,6 +1,6 @@
 package: julia
 description: Julia high-performance dynamic programming language
-version: "1.11.6"
+version: "1.13.0"
 source: https://github.com/JuliaLang/julia
 tag: "v%(version)s"
 sources:
