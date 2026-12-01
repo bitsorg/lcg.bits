@@ -44,6 +44,11 @@ patches:
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+# Its top-level CMakeLists declares a minimum below what CMake 4 accepts, and
+# make drives those cmake runs, so a -D on our side would never reach them.
+# lcgcmake pins the same 5.10.1, so there is nothing to move to.
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
+##############################
 function Make() {
   # Disable GPU/CUDA in CHOLMOD: 5.10.1 GPU source has typos (addUpateOnDevice)
   # and a wrong cudaStream_t pointer level that break compilation when CUDA
