@@ -2,6 +2,8 @@ package: zfit
 description: zfit scalable Pythonic fitting library (HEP)
 version: "0.28.0"
 tag: "0.28.0"
+sources:
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 requires:
   - Python
   - attrs
@@ -26,6 +28,7 @@ requires:
   - tabulate
   - tensorflow
   - tensorflow_probability
+  - tf_keras
   - texttable
   - typing_extensions
   - uhi
@@ -36,10 +39,12 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: BSD-3-Clause
+patches:
+  - zfit-0.28.0.patch
 ---
 #!/bin/bash -e
 ##############################
-. $(bits-include PythonPipRecipe)
+. $(bits-include PythonRecipe)
 ##############################
 MODULE_OPTIONS="--bin --python"
 ##############################
