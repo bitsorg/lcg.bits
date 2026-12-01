@@ -1,7 +1,7 @@
 package: qibojit
 description: qibojit JIT-based simulation backend for Qibo
-version: "0.1.15"
-tag: "0.1.15"
+version: "0.1.18"
+tag: "0.1.18"
 #sources:
 #  - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 requires:
@@ -14,8 +14,6 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: Apache-2.0
-patches:
-  - qibojit-0.1.12.patch
 ---
 #!/bin/bash -e
 ##############################
