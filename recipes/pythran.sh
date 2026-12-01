@@ -1,6 +1,6 @@
 package: pythran
 description: Pythran ahead-of-time compiler for Python scientific code
-version: "0.17.0"
+version: "0.18.1"
 source: https://github.com/serge-sans-paille/pythran
 tag: "v%(version)s"
 sources:
@@ -18,7 +18,7 @@ license: BSD-3-Clause
 references:
   - pkg:pypi/pythran@%(version)s
 patches:
-  - pythran-0.17.0.patch
+  - pythran-0.18.1.patch
 ---
 #!/bin/bash -e
 ##############################

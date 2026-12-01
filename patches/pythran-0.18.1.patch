@@ -1,0 +1,54 @@
+--- a/pythran/config.py	2026-12-01 22:53:34.165001065 +0100
++++ b/pythran/config.py	2026-12-01 22:53:34.244001065 +0100
+@@ -393,8 +393,8 @@
+         return None
+ 
+ 
+-    import distutils.ccompiler
+-    import distutils.sysconfig
++    import setuptools._distutils.ccompiler
++    import sysconfig
+     import numpy
+ 
+     args.python = not args.no_python
+@@ -417,8 +417,8 @@
+         if args.compiler:
+             output.append(cxx)
+ 
+-    compiler_obj = distutils.ccompiler.new_compiler()
+-    distutils.sysconfig.customize_compiler(compiler_obj)
++    compiler_obj = setuptools._distutils.ccompiler.new_compiler()
++    sysconfig.customize_compiler(compiler_obj)
+ 
+     if args.cflags or args.verbose >= 2:
+         def fmt_define(define):
+@@ -435,7 +435,7 @@
+                       for include in extension['include_dirs'])
+         if args.python:
+             cflags.append('-I' + numpy.get_include())
+-            cflags.append('-I' + distutils.sysconfig.get_python_inc())
++            cflags.append('-I' + sysconfig.get_paths()['include'])
+ 
+         logger.info('CXXFLAGS = '.rjust(10) + ' '.join(cflags))
+         if args.cflags:
+@@ -449,16 +449,16 @@
+                        for include in extension['libraries'])
+ 
+         if args.python:
+-            libs = distutils.sysconfig.get_config_var('LIBS')
++            libs = sysconfig.get_config_var('LIBS')
+             if libs:
+                 ldflags.extend(shsplit(libs))
+-            libdir = distutils.sysconfig.get_config_var('LIBDIR')
+-            pylib = distutils.sysconfig.get_config_var('LDLIBRARY')
++            libdir = sysconfig.get_config_var('LIBDIR')
++            pylib = sysconfig.get_config_var('LDLIBRARY')
+             if libdir and pylib:
+                 ldflags.append(os.path.join(libdir, pylib))
+             else:
+                 ldflags.append(compiler_obj.library_option('python')
+-                               + distutils.sysconfig.get_config_var('VERSION'))
++                               + sysconfig.get_config_var('VERSION'))
+ 
+         logger.info('LDFLAGS = '.rjust(10) + ' '.join(ldflags))
+         if args.libs:
