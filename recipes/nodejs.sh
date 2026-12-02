@@ -1,7 +1,7 @@
 package: nodejs
 description: Node.js JavaScript runtime built on V8
-version: "24.16.0"
-tag: "v24.16.0"
+version: "26.13.1"
+tag: "v26.13.1"
 source: https://github.com/nodejs/node.git
 requires:
   - Python
