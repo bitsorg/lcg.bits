@@ -63,6 +63,7 @@ EOF
   fi
   # flatbuffers is arrow's own bundled copy (cpp/thirdparty), matching its
   # shipped generated headers: no external flatbuffers or flatc.
+  # uriparser (required since 26) is fetched and built by arrow (its pinned version), as lcgcmake does.
   cmake -S "$BITS_CMAKE_SRC/cpp" -B "$BITS_CMAKE_BUILD" \
     -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
@@ -77,5 +78,6 @@ EOF
     ${LZ4_ROOT:+-DLZ4_ROOT="$LZ4_ROOT"} \
     ${SNAPPY_ROOT:+-DSnappy_ROOT="$SNAPPY_ROOT"} \
     -Dxsimd_SOURCE="BUNDLED" \
+    -Duriparser_SOURCE="BUNDLED" \
     "${_extra[@]}"
 }
