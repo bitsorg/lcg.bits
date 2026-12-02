@@ -29,14 +29,10 @@ MODULE_OPTIONS="--bin --lib"
 ##############################
 function Configure() {
   # Neutralise copy_examples[/_no_git]() in CMakeLists: its ADD_CUSTOM_COMMAND is rejected by CMake >= 3.28
-  # macOS: BSD sed -i needs a suffix arg, so use perl -i there; Linux keeps sed
-  if bits_is_macos; then
-    perl -i -pe 's/^[[:space:]]*copy_examples(_no_git)?\(\)/  message(STATUS "bits: examples copy skipped")/' \
-      "${SOURCEDIR}/CMakeLists.txt"
-  else
-    sed -i -E 's/^[[:space:]]*copy_examples(_no_git)?\(\)/  message(STATUS "bits: examples copy skipped")/' \
-      "${SOURCEDIR}/CMakeLists.txt"
-  fi
+  # Edit the private copy, never SOURCES, which is mounted read-only. perl -i on
+  # both platforms, as the Boost edit below already does: BSD sed -i needs a suffix.
+  perl -i -pe 's/^[[:space:]]*copy_examples(_no_git)?\(\)/  message(STATUS "bits: examples copy skipped")/' \
+    "${BITS_CMAKE_SRC}/CMakeLists.txt"
   # macOS: point find_package(BISON) at bits bison 3.8.2, not system /usr/bin/bison (Apple's 2.3)
   local _bison=()
   bits_is_macos && _bison+=(-DBISON_EXECUTABLE="${BISON_ROOT}/bin/bison")
