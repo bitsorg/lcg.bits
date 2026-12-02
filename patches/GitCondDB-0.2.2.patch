@@ -1,0 +1,11 @@
+--- src/DBImpl.h
++++ src/DBImpl.h
+@@ -34,7 +34,7 @@ namespace fs = std::experimental::filesystem;
+ #include <fstream>
+ #include <variant>
+ 
+-#include <fmt/core.h>
++#include <fmt/format.h>
+ #include <nlohmann/json.hpp>
+ 
+ namespace GitCondDB {

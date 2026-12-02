@@ -13,6 +13,11 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: Apache-2.0
+patches:
+  # fmt 11 took fmt::format out of fmt/core.h (it is now an opt-in via
+  # FMT_DEPRECATED_HEAVY_CORE); DBImpl.h has to include fmt/format.h. Same patch
+  # lcgcmake ships, version-gated so it cannot go stale silently.
+  - "GitCondDB-0.2.2.patch:version=0.2.2 && strip=0"
 ---
 #!/bin/bash -e
 ##############################
