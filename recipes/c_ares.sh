@@ -1,10 +1,10 @@
 package: c_ares
 description: c-ares asynchronous DNS resolver library
-version: "1.34.7"
+version: "1.34.8"
 source: https://github.com/c-ares/c-ares
-tag: "cares-1_34_7"
+tag: "cares-1_34_8"   # underscored upstream tag
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/c-ares-1.34.3.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/c-ares-%(version)s.tar.gz
 requires:
   - CMake
 build_requires:
