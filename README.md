@@ -48,13 +48,16 @@ The branch is chosen by the `release` variable that `stacks.bits` declares in `d
 
 ```yaml
 variables:
-  release: main
+  release: main            # where it publishes: the CVMFS {release} segment
+  lcg_branch:
+    value: "%(release)s"   # the lcg.bits branch to clone, the release's unless set
+    export: false
 overrides:
   lcg.bits:
-    tag: "%(release)s"     # the lcg.bits branch to clone
+    tag: "%(lcg_branch)s"
 ```
 
-Pass the release on the command line, `--set release=LCG_110`. That is the convention every stacks-based community follows, so packages hash identically across groups and are reused from the binary store instead of rebuilt. The same value also names the `{release}` level of the CVMFS path (`/cvmfs/bits.cern.ch/lcg/releases/LCG_110/…`); `main` drops that level. A new release is a new branch here named after it (`LCG_<NNN>`). Without `--set`, `bits` takes the release from a `release:` in the chosen profiles, else from the branch of the `stacks.bits` checkout (`LCG_110-patches` gives `LCG_110`), else `main`; the branch must exist here.
+Pass the release on the command line, `--set release=LCG_110`. That is the convention every stacks-based community follows, so packages hash identically across groups and are reused from the binary store instead of rebuilt. The same value also names the `{release}` level of the CVMFS path (`/cvmfs/bits.cern.ch/lcg/releases/LCG_110/…`); `main` drops that level. A new release is a new branch here named after it (`LCG_<NNN>`); `--set lcg_branch=<branch>` builds another branch of this repository without moving the publish path. Without `--set`, `bits` takes the release from a `release:` in the chosen profiles, else from the branch of the `stacks.bits` checkout (`LCG_110-patches` gives `LCG_110`), else `main`; the branch must exist here.
 
 ### Development and release workflow
 
