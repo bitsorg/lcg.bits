@@ -1,10 +1,10 @@
 package: rsa
 description: rsa pure-Python RSA cryptography implementation
 version: "4.9.1"
-source: https://github.com/sybrenstuvel/python-rsa
-tag: "version-%(version)s"
-#sources:
-#  - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
+# No git source: upstream published 4.9.1 to PyPI without tagging it (the newest
+# tag is version-4.9), so a git checkout cannot find it. The sdist is no use
+# either - its backend is poetry-core, which pip cannot fetch under
+# --no-build-isolation - and rsa ships a pure-Python wheel, so take that.
 requires:
   - Python
   - pyasn1
@@ -19,7 +19,7 @@ references:
 ---
 #!/bin/bash -e
 ##############################
-. $(bits-include PythonRecipe)
+. $(bits-include PythonPipRecipe)
 ##############################
 MODULE_OPTIONS="--bin --python"
 ##############################
