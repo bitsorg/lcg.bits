@@ -1,7 +1,7 @@
 package: ultralytics
 description: Ultralytics YOLO object detection and tracking framework
-version: "8.3.58"
-tag: "8.3.58"
+version: "8.4.212"
+tag: "8.4.212"
 requires:
   - Python
   - wheel
@@ -21,6 +21,9 @@ requires:
   - ultralytics_thop
   - lap
   - opencv_python
+  - nvidia_ml_py
+  - polars
+  - ultralytics_platform
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"

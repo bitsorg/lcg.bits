@@ -1,11 +1,12 @@
 package: polars
 description: Polars fast DataFrame library for Python (Rust-backed)
-version: "0.18.13"
-tag: "0.18.13"
+version: "1.44.1"
+tag: "1.44.1"
 requires:
   - Python
   - wheel
   - jemalloc
+  - polars_runtime_32
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
