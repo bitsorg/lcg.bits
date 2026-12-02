@@ -17,6 +17,7 @@ patches:
 #!/bin/bash -e
 ##############################
 . $(bits-include AutoToolsRecipe)
+. $(bits-include BitsMacOS)
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
@@ -27,9 +28,22 @@ function Configure() {
   # -L$FLEX_ROOT/lib: the wml flex scanners need libfl's main, but AC_PROG_LEX only
   # sets LEXLIB=-lfl if it can link it, and bits' libfl isn't on a default path
   # (otherwise the tool links with no main).
+  #
+  # macOS: X11 is XQuartz under /opt/X11, which configure does not search, and
+  # AC_PATH_XTRA's link test needs -lXft named. clang makes incompatible
+  # function pointers an error by default, which -Wno-error does not cover.
+  local _mac=() _mac_cflags="" _mac_ldflags=""
+  if bits_is_macos; then
+    # a command-line assignment beats the environment, so keep any inherited
+    # CPPFLAGS rather than replacing it (as CFLAGS/LDFLAGS below do)
+    _mac=("CPPFLAGS=-I/opt/X11/include${CPPFLAGS:+ ${CPPFLAGS}}" X_EXTRA_LIBS=-lXft)
+    _mac_cflags=" -Wno-incompatible-function-pointer-types"
+    _mac_ldflags=" -L/opt/X11/lib"
+  fi
   ./configure --disable-printing --prefix "$INSTALLROOT" \
-    CFLAGS="${CFLAGS:-} -std=gnu17 -fcommon -Wno-error -Wno-incompatible-pointer-types -Wno-implicit-function-declaration" \
-    LDFLAGS="${LDFLAGS:-} ${FLEX_ROOT:+-L${FLEX_ROOT}/lib}"
+    CFLAGS="${CFLAGS:-} -std=gnu17 -fcommon -Wno-error -Wno-incompatible-pointer-types -Wno-implicit-function-declaration${_mac_cflags}" \
+    LDFLAGS="${LDFLAGS:-} ${FLEX_ROOT:+-L${FLEX_ROOT}/lib}${_mac_ldflags}" \
+    "${_mac[@]}"
 }
 
 function Make() {

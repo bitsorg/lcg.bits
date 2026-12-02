@@ -41,13 +41,31 @@ patches:
 #!/bin/bash -e
 ##############################
 . $(bits-include CMakeRecipe)
+. $(bits-include BitsMacOS)
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
 function Configure() {
+  # macOS: the GL backend links the OpenGL framework explicitly, and bits rewrites
+  # each library's install name to a long store path, which needs the header pad.
+  # Shared and module libraries only - executables are left as they are, as in
+  # lcgcmake. clang makes incompatible function pointers an error by default
+  # (lcgcmake turns it off for VTK on every platform; here only where we need it,
+  # so the Linux GCC command line does not move - the Linux clang axis may want
+  # the same flag).
+  local _mac_lf=""
+  if bits_is_macos; then
+    _mac_lf="-framework OpenGL $(bits_macos_relocatable_ldflags)"
+    # appended to the environment, not passed as -DCMAKE_C_FLAGS: a -D would
+    # replace the flags bits exports instead of adding to them.
+    export CFLAGS="${CFLAGS:-} -Wno-incompatible-function-pointer-types"
+    export CXXFLAGS="${CXXFLAGS:-} -Wno-incompatible-function-pointer-types"
+  fi
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
       -DCMAKE_BUILD_TYPE=Release \
-    -DVTK_GROUP_ENABLE_Qt=YES
+    -DVTK_GROUP_ENABLE_Qt=YES \
+    ${_mac_lf:+-DCMAKE_SHARED_LINKER_FLAGS="${_mac_lf}"} \
+    ${_mac_lf:+-DCMAKE_MODULE_LINKER_FLAGS="${_mac_lf}"}
 }

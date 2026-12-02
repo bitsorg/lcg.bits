@@ -17,8 +17,13 @@ references:
 #!/bin/bash -e
 ##############################
 . $(bits-include CMakeRecipe)
+. $(bits-include BitsMacOS)
 ##############################
 MODULE_OPTIONS="--bin --lib --pkgconfig"
+##############################
+# macOS: OpenBLAS' arm64 kernels need a deployment target of 11 or later;
+# lcgcmake sets the same. No effect on Linux.
+bits_is_macos && export MACOSX_DEPLOYMENT_TARGET=11.0
 ##############################
 function Configure() {
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
