@@ -1,14 +1,15 @@
 package: compilebox
 description: Compilebox online compiler sandbox service
-version: "08.14"
-tag: "08.14"
+version: "08.15"
+tag: "08.15"
 # ~100 nested process builds share $JOBS; cap it so their largest
 # compiles fit in the build container's memory.
 mem_per_job: 3 GiB
 sources:
   # The hosted tarball is named by the LCG "author" tag (ATLASOTF-08-14), not the
   # bare version (lcgcmake: author=ATLASOTF-08-14).
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/compilebox-ATLASOTF-08-14.tar.gz
+  # ATLASOTF-08-15: dashed upstream spelling, so %(version)s cannot build it
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/compilebox-ATLASOTF-08-15.tar.gz
 requires:
   - CMake
   - GSL
@@ -32,6 +33,8 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: MIT
+patches:
+  - "compilebox-08.15.patch:version=08.15"
 ---
 #!/bin/bash -e
 ##############################

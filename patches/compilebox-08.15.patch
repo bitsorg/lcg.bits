@@ -1,0 +1,54 @@
+--- a/COMPILEBOX/cmake/Modules/COMPILEBOX.cmake
++++ b/COMPILEBOX/cmake/Modules/COMPILEBOX.cmake
+@@ -1,9 +1,18 @@
++if(POLICY CMP0168)
++  cmake_policy(SET CMP0168 NEW)
++endif()
++
+ include(ExternalProject)
+ include(FetchContent)
+ include(ExternalProject)
+ include("CMakePrintHelpers")
+ include("GNUInstallDirs")
+ cmake_policy(SET CMP0139 NEW)
++# Keep compiler runtimes without searching every package's library directories
++# during configuration and compilation.
++string(REPLACE ";" ":" COMPILEBOX_BUILD_LIBRARY_PATH "${CMAKE_CXX_IMPLICIT_LINK_DIRECTORIES}")
++set(ENV{LD_LIBRARY_PATH} "${COMPILEBOX_BUILD_LIBRARY_PATH}")
++
+ # This will copy all files and folders once when you run cmake.
+ # This example copies all files (REGEX == "*") from the source/MyData/ dir to the build dir
+ # copy_recursive("${CMAKE_CURRENT_SOURCE_DIR}/MyData" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}" "*")
+@@ -692,7 +701,8 @@
+     ExternalProject_Add(${PWH}_${PRCslash}
+     SOURCE_DIR ${COMPILEBOX_DIR}/${X4}/${PRC}
+-    CONFIGURE_COMMAND ${CMAKE_COMMAND}  -S ${COMPILEBOX_DIR}/${X4}/${PRC} -DCOMPILEOPENLOOPSPROCESSES=${COMPILEOPENLOOPSPROCESSES} -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX} -B ${CMAKE_BINARY_DIR}/${X4}-${PRC} -DPROCESS_DIR=${S}/${PWH}/${PRC} -DPOWHEG_DIR=${S}/${X4} -DCOMPILEBOX_DIR=${COMPILEBOX_DIR}
+-    BUILD_COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR}/${X4}-${PRC}
++    CONFIGURE_COMMAND ${CMAKE_COMMAND} -E env "LD_LIBRARY_PATH=${COMPILEBOX_BUILD_LIBRARY_PATH}" ${CMAKE_COMMAND} -S ${COMPILEBOX_DIR}/${X4}/${PRC} -DCOMPILEOPENLOOPSPROCESSES=${COMPILEOPENLOOPSPROCESSES} -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX} -B ${CMAKE_BINARY_DIR}/${X4}-${PRC} -DPROCESS_DIR=${S}/${PWH}/${PRC} -DPOWHEG_DIR=${S}/${X4} -DCOMPILEBOX_DIR=${COMPILEBOX_DIR}
++    BUILD_COMMAND ${CMAKE_COMMAND} -E env "LD_LIBRARY_PATH=${COMPILEBOX_BUILD_LIBRARY_PATH}" ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR}/${X4}-${PRC}
++    BUILD_JOB_SERVER_AWARE TRUE
+     INSTALL_COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR}/${X4}-${PRC}
+     )
+   else()
+--- a/./COMPILEBOX/cmake/Modules/COMPILEBOX.cmake~	2026-11-02 10:51:02.519944271 +0100
++++ b/./COMPILEBOX/cmake/Modules/COMPILEBOX.cmake	2026-11-02 21:44:06.154935950 +0100
+@@ -703,0 +704,4 @@
++        -DPython_ROOT_DIR=${Python_ROOT_DIR}
++        -DPython_EXECUTABLE=${Python_EXECUTABLE}
++        -DPython_INCLUDE_DIR=${Python_INCLUDE_DIR}
++        -DPython_LIBRARY=${Python_LIBRARY}
+--- a/COMPILEBOX/CMakeLists.txt
++++ b/COMPILEBOX/CMakeLists.txt
+@@ -90,9 +90,9 @@
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/Wbbj.git 92aa419f50e60333ef3b42454f26a049da4bfc8f User-Processes-V2 Wbbj "")
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/weakinos.git f371611f1d2fb8de52a906966d28414ffae97f62 User-Processes-V2 weakinos "")
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/bbH.git a9a7fd144d1c9c1b34847a4c7e9c477712ef7a1b User-Processes-V2 bbH "")
+-GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH.git 48827eba7261f25a89bcc448ddbed504c2580e48 User-Processes-V2 ggHH "")
+-GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH_SMEFT.git 3f4f8cd3895eed0d3a2d3cc99d1dd6a946974625 User-Processes-V2 ggHH_SMEFT "")
+-GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH_quartic.git 672469843abdb1ebd10fe5b9c071a05bba690af2 User-Processes-V2 ggHH_quartic "")
++GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH.git 48827eba7261f25a89bcc448ddbed504c2580e48 User-Processes-V2 ggHH "sed -i -e /Py_GetProgramFullPath/d -e /Py_GetPythonHome/d -e /Py_GetPath/d Virtual/hhgrid.c")
++GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH_SMEFT.git 3f4f8cd3895eed0d3a2d3cc99d1dd6a946974625 User-Processes-V2 ggHH_SMEFT "sed -i -e /Py_GetProgramFullPath/d -e /Py_GetPythonHome/d -e /Py_GetPath/d Virtual/hhgrid.c")
++GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH_quartic.git 672469843abdb1ebd10fe5b9c071a05bba690af2 User-Processes-V2 ggHH_quartic "sed -i -e /Py_GetProgramFullPath/d -e /Py_GetPythonHome/d -e /Py_GetPath/d Virtual/hhgrid.c")
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/VBF_Wp_Wm.git 5245b3ad5aff9dd585cfc2fd34a9c4cd50f6c23d User-Processes-V2 VBF_Wp_Wm "")
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/VBF_W-Z.git b8ab4902d726f3a14bf0149f8d62f13e3bd9c37f User-Processes-V2 VBF_W-Z "")
+ 
