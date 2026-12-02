@@ -1,0 +1,19 @@
+--- CMake/patches/99/FindHDF5.cmake
++++ CMake/patches/99/FindHDF5.cmake
+@@ -506,7 +506,15 @@
+         if(HDF5_FIND_DEBUG)
+             message(STATUS "Found HDF5 at ${HDF5_DIR} via NO_MODULE. Now trying to extract locations etc.")
+         endif()
+-        set(HDF5_IS_PARALLEL ${HDF5_ENABLE_PARALLEL})
++        if (DEFINED HDF5_ENABLE_PARALLEL)
++          # Versions of <2.0.0 use `HDF5_ENABLE_PARALLEL`
++          set(HDF5_IS_PARALLEL ${HDF5_ENABLE_PARALLEL})
++        elseif(DEFINED HDF5_PROVIDES_PARALLEL)
++          # Versions of >=2.0.0 use `HDF5_PROVIDES_PARALLEL`
++          set(HDF5_IS_PARALLEL ${HDF5_PROVIDES_PARALLEL})
++        else()
++          set(HDF5_IS_PARALLEL NONE)
++        endif()
+         set(HDF5_INCLUDE_DIRS ${HDF5_INCLUDE_DIR})
+         set(HDF5_LIBRARIES)
+         if (NOT TARGET hdf5 AND NOT TARGET hdf5-static AND NOT TARGET hdf5-shared)

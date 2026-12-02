@@ -32,6 +32,11 @@ build_requires:
 license: BSD-3-Clause
 references:
   - cpe:2.3:a:vtk:vtk:%(version)s
+patches:
+  # HDF5 2.0 renamed HDF5_ENABLE_PARALLEL to HDF5_PROVIDES_PARALLEL, so VTK's
+  # bundled FindHDF5 leaves HDF5_IS_PARALLEL empty against our hdf5 2.3.0.
+  # Same patch lcgcmake ships; version-gated so it cannot go stale silently.
+  - "VTK-9.7.1.patch:version=9.7.1 && strip=0"
 ---
 #!/bin/bash -e
 ##############################
