@@ -1,7 +1,7 @@
 package: multiprocess
 description: multiprocess better multiprocessing and dill-based pickling
-version: "0.70.16"
-tag: "0.70.16"
+version: "0.70.19"
+tag: "0.70.19"
 requires:
   - Python
   - dill
