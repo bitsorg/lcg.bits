@@ -53,10 +53,13 @@ requires:
   - ppft
   - pytz
   - qtconsole
-  - m2crypto
   # optional:
   # - cx_oracle
   # - py2neo
+  # dropped: m2crypto. Its 0.45.1 sdist ships a pre-generated SWIG wrapper full
+  # of Python-2 C-API calls, which will not compile on 3.14; lcgcmake removed the
+  # package from LCG for the same reason. The recipe is still there to build by
+  # name, and 0.51.0 regenerates the wrapper if it is ever wanted back.
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
