@@ -1,0 +1,14 @@
+--- AddOns/Python/Exception.i
++++ AddOns/Python/Exception.i
+@@ -19,3 +19,3 @@
+-	return PyString_FromString(conv.str().c_str());
++	return PyUnicode_FromString(conv.str().c_str());
+       };
+     };
+--- AddOns/Python/MEProcess.i
++++ AddOns/Python/MEProcess.i
+@@ -85,3 +85,3 @@
+-      return PyInt_FromLong(1);
++      return PyLong_FromLong(1);
+     };
+   }

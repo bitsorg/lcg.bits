@@ -14,6 +14,10 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: GPL-3.0-or-later
+patches:
+  # The installed LCContentConfig.cmake does not declare its PandoraMonitoring
+  # dependency, so a consumer's find_package(LCContent) misses it.
+  - "lccontent-03.02.00.patch:version=03.02.00 && strip=0"
 ---
 #!/bin/bash -e
 ##############################

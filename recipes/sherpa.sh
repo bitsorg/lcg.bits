@@ -25,6 +25,11 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: GPL-3.0-or-later
+patches:
+  # AddOns/Python/*.i call PyString_FromString / PyInt_FromLong, Python 2 C-API
+  # that does not exist on 3.14 -- and this recipe builds the bindings
+  # (SHERPA_ENABLE_PYTHON=ON). Same patch lcgcmake ships.
+  - "sherpa-3.0.5.patch:version=3.0.5 && strip=0"
 ---
 #!/bin/bash -e
 ##############################

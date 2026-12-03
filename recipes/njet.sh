@@ -11,6 +11,10 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: GPL-3.0-or-later
+patches:
+  # std::allocator::destroy was removed in C++17; NAmp uses it. lcgcmake's patch
+  # routes it through std::allocator_traits instead.
+  - "njet-2.1.1p1.patch:version=2.1.1p1 && strip=0"
 ---
 #!/bin/bash -e
 ##############################

@@ -1,0 +1,35 @@
+--- ngluon2/NAmp.h
++++ ngluon2/NAmp.h
+@@ -10,6 +10,7 @@
+ #ifndef NGLUON2_NAMP_H
+ #define NGLUON2_NAMP_H
+ 
++#include <memory>
+ #include <vector>
+ 
+ #include "Mom.h"
+--- ngluon2/NAmp.cpp
++++ ngluon2/NAmp.cpp
+@@ -27,7 +27,7 @@
+ {
+   for (unsigned i=0; i<ngluons.size(); i++) {
+     if (ngluons[i]) {
+-      ngalloc.destroy(ngluons[i]);
++      std::allocator_traits<std::allocator<NGluon2<T> > >::destroy(ngalloc, ngluons[i]);
+       ngalloc.deallocate(ngluons[i], 1);
+       ngluons[i] = 0;
+     }
+@@ -42,11 +42,11 @@
+     ngluons.resize(pos+1);
+   }
+   if (ngluons[pos]) {
+-    ngalloc.destroy(ngluons[pos]);
++    std::allocator_traits<std::allocator<NGluon2<T> > >::destroy(ngalloc, ngluons[pos]);
+   } else {
+     ngluons[pos] = ngalloc.allocate(1);
+   }
+-  ngalloc.construct(ngluons[pos], NGluon2<T>(scalefactor));
++  std::allocator_traits<std::allocator<NGluon2<T> > >::construct(ngalloc, ngluons[pos], NGluon2<T>(scalefactor));
+ }
+ 
+ template <typename T>
