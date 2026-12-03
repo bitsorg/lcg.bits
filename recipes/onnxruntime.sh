@@ -21,6 +21,8 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: MIT
+patches:
+  - onnxruntime-1.31.1.patch
 references:
   - pkg:pypi/onnxruntime@%(version)s
 ---

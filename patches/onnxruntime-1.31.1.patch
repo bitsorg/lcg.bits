@@ -1,0 +1,14 @@
+--- a/onnxruntime/core/session/environment.cc
++++ b/onnxruntime/core/session/environment.cc
+@@ -1041,9 +1041,8 @@
+ 
+   ORT_RETURN_IF_ERROR(instance.library->Load());
+ 
+-  {
+-    auto factories = instance.library->GetFactories();
+-    instance.factories.assign(factories.begin(), factories.end());
++  for (OrtEpFactory* factory : instance.library->GetFactories()) {
++    instance.factories.push_back(factory);
+   }
+ 
+   // OrtHardwareDevice instances to pass to GetSupportedDevices.
