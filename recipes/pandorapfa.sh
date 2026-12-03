@@ -25,6 +25,7 @@ function Configure() {
   # its ExternalProject, so -Wno-error here lands after -Werror and disables it (needed
   # for gcc15's new -Wparentheses). Seding the source fails: it's extracted at build time.
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     -DCMAKE_INSTALL_LIBDIR=lib \
     -DCMAKE_BUILD_TYPE=Release \

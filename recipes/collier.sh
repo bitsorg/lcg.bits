@@ -19,6 +19,7 @@ MODULE_OPTIONS="--bin --lib"
 ##############################
 function Configure() {
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
       -DCMAKE_BUILD_TYPE=Release \
@@ -32,6 +33,7 @@ function MakeInstall() {
   cmake --install "$BITS_CMAKE_BUILD"
   # Second pass: static variant
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_INSTALL_PREFIX="$INSTALLROOT" \
     -DCMAKE_BUILD_TYPE=Release \
     -Dstatic=ON \
