@@ -1,0 +1,11 @@
+--- CMakeLists.txt
++++ CMakeLists.txt
+@@ -18,5 +18,7 @@
+ if(CMAKE_VERSION GREATER 2.7)
+   enable_testing()
+   include(CTest)
+-  add_subdirectory(testing)
++  if(BUILD_TESTING)
++    add_subdirectory(testing)
++  endif()
+ endif()

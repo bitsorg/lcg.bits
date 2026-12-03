@@ -13,6 +13,12 @@ build_requires:
   - "GCC-Toolchain:(?!osx)"
 license: LicenseRef-GuineaPig
 # Redistribution cleared: Key4hep already distributes it on CVMFS (2026-10-19).
+patches:
+  # Upstream adds the testing/ subdirectory unconditionally, so the
+  # -DBUILD_TESTING=OFF the recipe already passes never reached it;
+  # testing/CMakeLists.txt then asks for CMP0026 OLD and reads a target's
+  # LOCATION, both removed in CMake 4. Same patch lcgcmake ships.
+  - "guinea_pig-1.2.2.patch:version=1.2.2 && strip=0"
 ---
 #!/bin/bash -e
 ##############################
