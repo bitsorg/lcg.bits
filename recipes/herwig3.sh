@@ -9,6 +9,7 @@ sources:
 requires:
   - thepeg
   - lhapdf
+  - lhapdfsets
   - Boost
   - GSL
   - fastjet
@@ -39,6 +40,15 @@ patches:
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+# Where LHAPDF looks for data sets: the ambient path first, then lhapdfsets'
+# (which ships CT14lo and CT14nlo) and lhapdf's own share dir.
+function _lhapdf_data_path() {
+  local p="${LHAPDF_DATA_PATH:-}"
+  if [[ -n "${LHAPDFSETS_ROOT:-}" ]]; then p="${p:+$p:}$LHAPDFSETS_ROOT/share/LHAPDF"; fi
+  if [[ -n "${LHAPDF_ROOT:-}" ]]; then p="${p:+$p:}$LHAPDF_ROOT/share/LHAPDF"; fi
+  echo "$p"
+}
+##############################
 function Configure() {
   # macOS: gated off — Herwig hard-requires ThePEG, itself gated off on macOS, so
   # produce an empty package. Remove the guards (here, Make, MakeInstall,
@@ -46,12 +56,25 @@ function Configure() {
   bits_is_macos && { mkdir -p "$INSTALLROOT"; return 0; }
   [[ -n "$THEPEG_ROOT" ]] && export LD_LIBRARY_PATH="$THEPEG_ROOT/lib/ThePEG:$LD_LIBRARY_PATH"
 
-  # Pre-install a minimal PDF set so configure tests can run
-  mkdir -p "$INSTALLROOT/tmppdfsets"
-  if [[ -n "$LHAPDF_ROOT" ]]; then
-    "$LHAPDF_ROOT/bin/lhapdf" --pdfdir="$INSTALLROOT/tmppdfsets" \
-      install MMHT2014lo68cl MMHT2014nlo68cl CT14lo CT14nlo || true
-  fi
+  # Herwig's install-data-hook initialises its repository and needs these two
+  # sets. They come from lhapdfsets; do not download them here -- lhapdf is
+  # built --disable-python, so its CLI cannot import its own bindings and fails
+  # at once. Check now, because the hook's own error names no path.
+  local pdf_path set_dir pdf d
+  pdf_path="$(_lhapdf_data_path)"
+  for pdf in CT14lo CT14nlo; do
+    set_dir=""
+    while IFS= read -r d; do
+      if [[ -n "$d" && -s "$d/$pdf/$pdf.info" && -s "$d/$pdf/${pdf}_0000.dat" ]]; then
+        set_dir="$d"; break
+      fi
+    done < <(tr ':' '\n' <<< "$pdf_path")
+    [[ -n "$set_dir" ]] || {
+      echo "herwig3: PDF set $pdf not found on LHAPDF_DATA_PATH ($pdf_path);" \
+           "it is shipped by lhapdfsets" >&2
+      return 1
+    }
+  done
 
   autoreconf --force --install
 
@@ -93,11 +116,11 @@ function Make() {
 }
 function MakeInstall() {
   bits_is_macos && return 0
-  make install LHAPDF_DATA_PATH="$INSTALLROOT/tmppdfsets"
+  local pdf_path; pdf_path="$(_lhapdf_data_path)"
+  LHAPDF_DATA_PATH="$pdf_path" make install LHAPDF_DATA_PATH="$pdf_path"
   if [[ -n "$RIVET_ROOT" ]]; then
     make -C MatrixElement/FxFx HERWIGINSTALL="$INSTALLROOT" install
   fi
-  rm -rf "$INSTALLROOT/tmppdfsets"
 }
 function PostInstall() {
   bits_is_macos && return 0
