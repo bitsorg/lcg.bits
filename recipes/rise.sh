@@ -1,7 +1,8 @@
 package: rise
 description: RISE Jupyter/IPython Slideshow extension
-version: "5.7.2.2"
-tag: "5.7.2.2"
+# lcgcmake's 5.7.2.2 is its own name for this sdist (same sha256): PyPI has no 5.7.2.2.
+version: "5.7.2.dev2"
+tag: "5.7.2.dev2"
 requires:
   - Python
   - notebook
