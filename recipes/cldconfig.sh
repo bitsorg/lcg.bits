@@ -1,10 +1,10 @@
 package: cldconfig
-description: cldconfig dynamic linker configuration utility
-# CLDConfig follows the Key4hep nightlies and has no stable release tag, so
-# track the default branch (matches --defaults dev4 / HEAD).
-version: "main"
-tag: "main"
-source: https://github.com/key4hep/CLDConfig.git
+description: CLD detector configuration and steering files for Key4hep
+# CLDConfig has no release tags; LCG publishes dated snapshots of it.
+version: "2026.09.09"
+tag: "%(version)s"
+sources:
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 requires:
   - CMake
   - k4fwcore
