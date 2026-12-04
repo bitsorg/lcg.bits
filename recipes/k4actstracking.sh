@@ -1,9 +1,7 @@
 package: k4actstracking
 description: Key4hep ACTS tracking integration
-# The derived v0.3 tag does not exist upstream; track the default branch
-# (matches --defaults dev4 / HEAD).
-version: "main"
-tag: "main"
+version: "0.7"
+tag: "v00-07"
 source: https://github.com/key4hep/k4ActsTracking.git
 requires:
   - CMake
@@ -25,17 +23,23 @@ license: Apache-2.0
 MODULE_OPTIONS="--bin --lib"
 ##############################
 function Configure() {
-  # Pre-seed data/ so upstream's download script (wget, ignores failures) skips
-  # every file; verify against its list so drift fails here, not at install.
+  # data/ fetches its files with CMake ExternalData by MD5; seed a local object store
+  # from k4actstracking-data (fetched with the same MD5s) so nothing is downloaded.
   # Explicit returns: Run calls Configure in an && chain, where -e is off.
-  cp "${K4ACTSTRACKING_DATA_ROOT:?}"/share/k4ActsTracking/data/* "$BITS_CMAKE_SRC/data/" || return 1
-  (cd "$BITS_CMAKE_SRC/data" && awk 'NF == 2 && $1 !~ /^#/ {print $2 "  " $1}' file_list.txt | md5sum -c --quiet -) \
-    || { echo "k4actstracking-data does not match data/file_list.txt; update it" >&2; return 1; }
+  local store="$BITS_CMAKE_BUILD/ExternalData" md5
+  mkdir -p "$store/MD5" || return 1
+  for md5 in "$BITS_CMAKE_SRC"/data/*.md5; do
+    cp "${K4ACTSTRACKING_DATA_ROOT:?}/share/k4ActsTracking/data/$(basename "$md5" .md5)" \
+       "$store/MD5/$(cat "$md5")" || return 1
+    # ExternalData trusts a local store, so check the copy against the MD5 here.
+    (cd "$store/MD5" && echo "$(cat "$md5")  $(cat "$md5")" | md5sum -c --quiet -) || return 1
+  done
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
       -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_CXX_STANDARD=${CXXSTD:-20} \
     -DBUILD_TESTING=OFF \
+    -DExternalData_OBJECT_STORES="$store" \
     -DCMAKE_INTERPROCEDURAL_OPTIMIZATION="${ENABLE_IPO}"
 }
