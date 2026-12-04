@@ -1,6 +1,6 @@
 package: pandoramonitoring
 description: PandoraMonitoring ROOT-based visualization for Pandora
-version: "03.06.00"
+version: "05.00.00"
 source: https://github.com/PandoraPFA/PandoraMonitoring
 tag: "v%(version)s"
 sources:
@@ -21,16 +21,17 @@ license: BSD-3-Clause
 MODULE_OPTIONS="--bin --lib"
 ##############################
 function Configure() {
+  # -Werror is a target compile option, which -Wno-error in CMAKE_CXX_FLAGS cannot
+  # override: drop it from the private source copy.
+  perl -i -ne 'print unless /^\s*-Werror\s*$/' "$BITS_CMAKE_SRC/CMakeLists.txt"
+  ! grep -q -- '-Werror' "$BITS_CMAKE_SRC/CMakeLists.txt" || { echo "-Werror left in CMakeLists.txt" >&2; return 1; }
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
     ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="${CMAKE_PREFIX_PATH}"} \
       -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_CXX_STANDARD=17 \
+    -DCMAKE_INSTALL_LIBDIR=lib \
     -DBUILD_TESTING=OFF \
-    -DCMAKE_MODULE_PATH="${PANDORAPFA_ROOT}/cmakemodules" \
-    -DCMAKE_CXX_FLAGS="-Wno-error"
-  # Legacy export_library_dependencies() writes <PKG>LibDeps.cmake in cmake's working
-  # dir (the source copy), but the install rule expects it in the binary dir; move it.
-  cp "$BITS_CMAKE_SRC"/*LibDeps.cmake "$BITS_CMAKE_BUILD"/ 2>/dev/null || true
+    -DCMAKE_MODULE_PATH="${PANDORAPFA_ROOT}/cmakemodules"
 }

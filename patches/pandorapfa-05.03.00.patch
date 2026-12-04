@@ -1,8 +1,6 @@
-diff --git a/cmakemodules/MacroPandoraGeneratePackageConfigFiles.cmake b/cmakemodules/MacroPandoraGeneratePackageConfigFiles.cmake
-index 21adbfb..96e2c69 100644
 --- a/cmakemodules/MacroPandoraGeneratePackageConfigFiles.cmake
 +++ b/cmakemodules/MacroPandoraGeneratePackageConfigFiles.cmake
-@@ -11,7 +11,7 @@ MACRO( PANDORA_GENERATE_PACKAGE_CONFIGURATION_FILES )
+@@ -11,7 +11,7 @@
                  CONFIGURE_FILE( "${PROJECT_SOURCE_DIR}/cmake/${arg}.in"
                                  "${PROJECT_BINARY_DIR}/${arg}" @ONLY
                  )
@@ -11,7 +9,7 @@ index 21adbfb..96e2c69 100644
              ENDIF()
          ENDIF()
  
-@@ -22,13 +22,13 @@ MACRO( PANDORA_GENERATE_PACKAGE_CONFIGURATION_FILES )
+@@ -22,13 +22,13 @@
                  CONFIGURE_FILE( "${PROJECT_SOURCE_DIR}/cmake/${arg}.in"
                                  "${PROJECT_BINARY_DIR}/${arg}" @ONLY
                  )

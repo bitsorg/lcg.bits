@@ -1,6 +1,0 @@
-diff --git cmake/LCContentConfig.cmake.in cmake/LCContentConfig.cmake.in
---- cmake/LCContentConfig.cmake.in
-+++ cmake/LCContentConfig.cmake.in
-@@ -23,1 +23,2 @@
- find_dependency(PandoraSDK REQUIRED)
-+find_dependency(PandoraMonitoring REQUIRED)

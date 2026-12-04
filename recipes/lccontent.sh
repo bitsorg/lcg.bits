@@ -1,6 +1,6 @@
 package: lccontent
 description: LCContent Pandora reconstruction algorithms for linear colliders
-version: "03.02.00"
+version: "05.01.01"
 source: https://github.com/PandoraPFA/LCContent
 tag: "v%(version)s"
 sources:
@@ -10,14 +10,11 @@ requires:
   - pandorapfa
   - pandorasdk
   - pandoramonitoring
+  - onnxruntime
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: GPL-3.0-or-later
-patches:
-  # The installed LCContentConfig.cmake does not declare its PandoraMonitoring
-  # dependency, so a consumer's find_package(LCContent) misses it.
-  - "lccontent-03.02.00.patch:version=03.02.00 && strip=0"
 ---
 #!/bin/bash -e
 ##############################
@@ -33,10 +30,8 @@ function Configure() {
     -DCMAKE_CXX_STANDARD=17 \
     -DBUILD_TESTING=OFF \
     -DPANDORA_MONITORING=ON \
+    -DLCContent_BUILD_ML=ON \
+    -DCMAKE_INSTALL_LIBDIR=lib \
     -DCMAKE_MODULE_PATH="${PANDORAPFA_ROOT}/cmakemodules" \
     -DCMAKE_CXX_FLAGS="-Wno-error"
-  # PandoraPFA's config-file macro uses legacy export_library_dependencies(), which
-  # writes <PKG>LibDeps.cmake in cmake's working dir (the source copy) while the
-  # install rule expects it in the binary dir. Move it there.
-  cp "$BITS_CMAKE_SRC"/*LibDeps.cmake "$BITS_CMAKE_BUILD"/ 2>/dev/null || true
 }
