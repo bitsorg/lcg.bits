@@ -1,7 +1,7 @@
 package: kitrackmarlin
 description: KiTrackMarlin Marlin processor wrapper for KiTrack
-version: "01.14"
-tag: "v01-14"
+version: "01.15"
+tag: "v01-15"
 source: https://github.com/iLCSoft/KiTrackMarlin.git
 requires:
   - CMake
