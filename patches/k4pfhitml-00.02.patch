@@ -1,0 +1,31 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -19,7 +19,7 @@
+ CMAKE_MINIMUM_REQUIRED(VERSION 3.12)
+ 
+ 
+-project(k4ProjectTemplate LANGUAGES CXX)
++project(k4PFHitML LANGUAGES CXX)
+ 
+ # please keep this layout for version setting, used by the automatic tagging script
+ set(PACKAGE_VERSION_MAJOR 0)
+--- a/k4PF-HitML/CMakeLists.txt
++++ b/k4PF-HitML/CMakeLists.txt
+@@ -18,7 +18,7 @@
+ ]]
+ 
+ file(GLOB _plugin_sources src/components/*.cpp)
+-gaudi_add_module(k4ProjectTemplatePlugins
++gaudi_add_module(k4PFHitMLPlugins
+                  SOURCES ${_plugin_sources}
+                  LINK Gaudi::GaudiKernel
+                       k4FWCore::k4FWCore
+@@ -27,7 +27,7 @@
+                       torch
+                       )
+ 
+-install(TARGETS k4ProjectTemplatePlugins
++install(TARGETS k4PFHitMLPlugins
+   EXPORT ${CMAKE_PROJECT_NAME}Targets
+   RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT bin
+   LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT shlib
