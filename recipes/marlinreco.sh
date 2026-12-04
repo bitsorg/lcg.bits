@@ -1,7 +1,7 @@
 package: marlinreco
 description: MarlinReco reconstruction Marlin processors for ILC
-version: "01.38"
-tag: "v01-38"
+version: "01.38.02"
+tag: "v01-38-02"
 source: https://github.com/iLCSoft/MarlinReco.git
 requires:
   - CMake
