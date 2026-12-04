@@ -1,7 +1,7 @@
 package: k4edm4hep2lcioconv
 description: Key4hep EDM4hep↔LCIO event-data model converter
-version: "00.14"
-tag: "v00-14"
+version: "00.14.02"
+tag: "v00-14-02"
 source: https://github.com/key4hep/k4EDM4hep2LCIOConv.git
 requires:
   - CMake
