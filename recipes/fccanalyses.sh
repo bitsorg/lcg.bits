@@ -1,7 +1,7 @@
 package: fccanalyses
 description: FCCAnalyses analysis framework for FCC experiments
-version: "0.12.0"
-tag: "v0.12.0"
+version: "0.13.1"
+tag: "v0.13.1"
 source: https://github.com/HEP-FCC/FCCAnalyses.git
 requires:
   - CMake
