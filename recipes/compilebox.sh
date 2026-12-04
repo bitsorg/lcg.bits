@@ -6,9 +6,8 @@ tag: "08.15"
 # compiles fit in the build container's memory.
 mem_per_job: 3 GiB
 sources:
-  # The hosted tarball is named by the LCG "author" tag (ATLASOTF-08-14), not the
-  # bare version (lcgcmake: author=ATLASOTF-08-14).
-  # ATLASOTF-08-15: dashed upstream spelling, so %(version)s cannot build it
+  # Named by the LCG author tag (lcgcmake: author=ATLASOTF-08-15), whose dashed
+  # spelling %(version)s cannot build. Keep COMPILEBOX_AUTHOR below in step.
   - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/compilebox-ATLASOTF-08-15.tar.gz
 requires:
   - CMake
@@ -56,9 +55,10 @@ export LOOPTOOLS_ROOT_DIR="${LOOPTOOLS_ROOT}"
 CXXFLAGS="${CXXFLAGS:-}"; CXXFLAGS="${CXXFLAGS//-std=c++/-std=gnu++}"
 CXXFLAGS=" $CXXFLAGS "; CXXFLAGS="${CXXFLAGS// -g / }"
 CXXFLAGS="${CXXFLAGS# }"; export CXXFLAGS="${CXXFLAGS% }"
-# LCG MCGenerators mirror; the process tarball is named by the LCG author tag.
+# LCG MCGenerators mirror; the process tarball must have the same author tag as
+# the source tarball in sources:, whose CMakeLists names its processes by hash.
 COMPILEBOX_GEN_URL="https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles"
-COMPILEBOX_AUTHOR="ATLASOTF-08-14"
+COMPILEBOX_AUTHOR="ATLASOTF-08-15"
 # Optimisation for the huge machine-generated one-function sources (see
 # _LimitGeneratedOpt): -O2 on ttJ_MiNNLO's pentagon_gg.cpp needs > 6.8 GB.
 COMPILEBOX_GENERATED_OPT="${COMPILEBOX_GENERATED_OPT:--O0}"   # -O1 was still OOM-killed
