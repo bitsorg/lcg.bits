@@ -13,7 +13,6 @@ requires:
   - pandorapfa
   - pandoramonitoring
   - lccontent
-  - larcontent
   - DD4hep
 build_requires:
   - bits-recipe-tools
