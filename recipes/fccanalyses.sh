@@ -24,7 +24,7 @@ license: Apache-2.0
 ##############################
 . $(bits-include CMakeRecipe)
 ##############################
-MODULE_OPTIONS="--bin --lib"
+MODULE_OPTIONS="--bin --lib --root-inc"
 ##############################
 function Configure() {
   # FindDelphes.cmake reaches the bundled TrackCovariance headers only via
@@ -39,4 +39,14 @@ function Configure() {
       -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_CXX_STANDARD=20 \
     -DWITH_DD4HEP=ON
+}
+function PostInstall() {
+  cat >> "$INSTALLROOT/etc/modulefiles/$PKGNAME" <<'EoF'
+setenv FCCANALYSES $PKG_ROOT/python
+if {[file isdirectory $PKG_ROOT/share/examples]} { prepend-path PYTHONPATH $PKG_ROOT/share/examples }
+EoF
+  # Python modules: python/ (Gaudi < v41 style) or site-packages (Gaudi >= v41, bindings)
+  for _d in "$INSTALLROOT"/python "$INSTALLROOT"/lib*/python*/site-packages; do
+    if [ -d "$_d" ]; then echo "prepend-path PYTHONPATH \$PKG_ROOT/${_d#$INSTALLROOT/}" >> "$INSTALLROOT/etc/modulefiles/$PKGNAME"; fi
+  done
 }

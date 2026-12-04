@@ -18,7 +18,7 @@ license: Apache-2.0
 ##############################
 . $(bits-include CMakeRecipe)
 ##############################
-MODULE_OPTIONS="--bin --lib"
+MODULE_OPTIONS="--bin --lib --root-inc"
 ##############################
 function Configure() {
   # k4Clue's CMakeLists enables CUDA whenever nvcc is on PATH, then compiles the
@@ -36,4 +36,13 @@ function Configure() {
     -DBUILD_TESTING=OFF \
     "${cuda_args[@]}" \
     -DCMAKE_INTERPROCEDURAL_OPTIMIZATION="${ENABLE_IPO}"
+}
+function PostInstall() {
+  cat >> "$INSTALLROOT/etc/modulefiles/$PKGNAME" <<'EoF'
+setenv K4CLUE $PKG_ROOT/share/k4Clue
+EoF
+  # Python modules: python/ (Gaudi < v41 style) or site-packages (Gaudi >= v41, bindings)
+  for _d in "$INSTALLROOT"/python "$INSTALLROOT"/lib*/python*/site-packages; do
+    if [ -d "$_d" ]; then echo "prepend-path PYTHONPATH \$PKG_ROOT/${_d#$INSTALLROOT/}" >> "$INSTALLROOT/etc/modulefiles/$PKGNAME"; fi
+  done
 }

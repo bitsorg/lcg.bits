@@ -29,7 +29,7 @@ license: Apache-2.0
 . $(bits-include CMakeRecipe)
 . $(bits-include BitsPython)
 ##############################
-MODULE_OPTIONS="--bin --lib"
+MODULE_OPTIONS="--bin --lib --root-inc"
 ##############################
 function SetBuildEnv() {
   _SetBuildEnvBase
@@ -51,4 +51,10 @@ function Configure() {
     -DCMAKE_CXX_STANDARD=${CXXSTD:-20} \
     -DBUILD_TESTING=OFF \
     -DCMAKE_INTERPROCEDURAL_OPTIMIZATION="${ENABLE_IPO}"
+}
+function PostInstall() {
+  # Python modules: python/ (Gaudi < v41 style) or site-packages (Gaudi >= v41, bindings)
+  for _d in "$INSTALLROOT"/python "$INSTALLROOT"/lib*/python*/site-packages; do
+    if [ -d "$_d" ]; then echo "prepend-path PYTHONPATH \$PKG_ROOT/${_d#$INSTALLROOT/}" >> "$INSTALLROOT/etc/modulefiles/$PKGNAME"; fi
+  done
 }

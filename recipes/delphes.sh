@@ -33,5 +33,6 @@ function PostInstall() {
   # bits exports DELPHES_ROOT not DELPHES_DIR, so publish it via the modulefile.
   cat >> "$INSTALLROOT/etc/modulefiles/$PKGNAME" << 'EOF'
 setenv DELPHES_DIR $PKG_ROOT
+setenv DELPHES $PKG_ROOT
 EOF
 }

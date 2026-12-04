@@ -41,7 +41,7 @@ patches:
 ##############################
 . $(bits-include CMakeRecipe)
 ##############################
-MODULE_OPTIONS="--bin --lib --cmake --python"
+MODULE_OPTIONS="--bin --lib --cmake --python --root-inc"
 ##############################
 function Configure() {
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
@@ -58,4 +58,10 @@ function Configure() {
       -DGAUDI_USE_AIDA=OFF \
       -DGAUDI_USE_GPERFTOOLS=FALSE \
       -DBoost_NO_BOOST_CMAKE=FALSE
+}
+function PostInstall() {
+  # Python modules: python/ (Gaudi < v41 style) or site-packages (Gaudi >= v41, bindings)
+  for _d in "$INSTALLROOT"/python "$INSTALLROOT"/lib*/python*/site-packages; do
+    if [ -d "$_d" ]; then echo "prepend-path PYTHONPATH \$PKG_ROOT/${_d#$INSTALLROOT/}" >> "$INSTALLROOT/etc/modulefiles/$PKGNAME"; fi
+  done
 }

@@ -23,3 +23,8 @@ license: MIT
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+function PostInstall() {
+  cat >> "$INSTALLROOT/etc/modulefiles/$PKGNAME" <<'EoF'
+setenv CLDCONFIG $PKG_ROOT
+EoF
+}

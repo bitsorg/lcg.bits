@@ -19,7 +19,7 @@ license: Apache-2.0
 ##############################
 . $(bits-include CMakeRecipe)
 ##############################
-MODULE_OPTIONS="--bin --lib"
+MODULE_OPTIONS="--bin --lib --root-inc"
 ##############################
 function Configure() {
   # Delphes' FindDelphes.cmake needs $DELPHES_DIR (the build env exports
@@ -34,4 +34,13 @@ function Configure() {
     -DBUILD_TESTING=OFF \
     -DPYTHIA8_ROOT_DIR="${PYTHIA8_ROOT}" \
     -DCMAKE_INTERPROCEDURAL_OPTIMIZATION="${ENABLE_IPO}"
+}
+function PostInstall() {
+  cat >> "$INSTALLROOT/etc/modulefiles/$PKGNAME" <<'EoF'
+setenv K4SIMDELPHES $PKG_ROOT/share/k4SimDelphes
+EoF
+  # Python modules: python/ (Gaudi < v41 style) or site-packages (Gaudi >= v41, bindings)
+  for _d in "$INSTALLROOT"/python "$INSTALLROOT"/lib*/python*/site-packages; do
+    if [ -d "$_d" ]; then echo "prepend-path PYTHONPATH \$PKG_ROOT/${_d#$INSTALLROOT/}" >> "$INSTALLROOT/etc/modulefiles/$PKGNAME"; fi
+  done
 }

@@ -19,3 +19,8 @@ license: Apache-2.0
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+function PostInstall() {
+  cat >> "$INSTALLROOT/etc/modulefiles/$PKGNAME" <<'EoF'
+setenv FCCCONFIG $PKG_ROOT/share/FCC-config
+EoF
+}
