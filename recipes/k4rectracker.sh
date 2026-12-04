@@ -1,7 +1,7 @@
 package: k4rectracker
 description: Key4hep tracker reconstruction algorithms
-version: "0.7.0"
-tag: "v0.7.0"
+version: "0.8.0"
+tag: "v0.8.0"
 source: https://github.com/key4hep/k4RecTracker.git
 requires:
   - CMake
@@ -13,6 +13,9 @@ requires:
   - delphes
   - onnxruntime
   - torch
+  - k4geo
+  - eigen
+  - genfit
   # podio's datamodel generator (PODIO_GENERATE_DATAMODEL for DCHdigi) imports
   # jinja2/markupsafe/yaml at configure time.
   - Jinja2
