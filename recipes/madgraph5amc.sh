@@ -26,10 +26,10 @@ patches:
 MODULE_OPTIONS="--bin"
 ##############################
 function Make() {
-  # MadGraph5_aMC runs in place from its own root; the only thing to pre-build is
-  # the vendored CutTools (built serially - its makefile isn't parallel-safe).
-  # Everything else MadGraph compiles on demand at run time.
+  # MadGraph5_aMC runs in place; pre-build only the vendored libraries others link
+  # (compilebox's MadLoop: CutTools and IREGI), serially as bin/.compile.py does.
   make -C vendor/CutTools
+  (cd vendor/IREGI/src && make -f makefile_ML5_lib)
 }
 function MakeInstall() {
   # "Install" by relocating the whole patched + partially-built tree into the
