@@ -28,6 +28,9 @@ requires:
   # sub-builds read RECOLASM_*_ROOT_DIR from these packages' roots.
   - recola_SM
   - recola_SM_ATGC_WARSAW
+  # As lcgcmake for 08.15: single-top-dec-pwhg needs GoSam's ninja and avh_olo.
+  - gosam_contrib
+  - madgraph5amc
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
@@ -47,6 +50,8 @@ export PHOTOSPP_ROOT_DIR="${PHOTOSCPP_ROOT}"
 export RECOLASM_ROOT_DIR="${RECOLA_SM_ROOT}"
 export RECOLASM_ATGC_WARSAW_ROOT_DIR="${RECOLA_SM_ATGC_WARSAW_ROOT}"
 export LOOPTOOLS_ROOT_DIR="${LOOPTOOLS_ROOT}"
+export GOSAMCONTRIB_ROOT_DIR="${GOSAM_CONTRIB_ROOT}"
+export MADGRAPH_DIR="${MADGRAPH5AMC_ROOT}"
 ##############################
 # The nested process builds read CXXFLAGS from the env. GoSam's quadninja uses
 # __float128 literals (0.Q, 1.iQ): GNU dialect, same level as the stack's -std.
