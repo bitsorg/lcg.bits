@@ -1,6 +1,6 @@
 package: mille-sources
 description: Mille source tree, built inside generalbrokenlines instead of fetched by its CMake
-version: "V01-00-02"
+version: "01.01.04"
 sources:
   - https://lcgpackages.web.cern.ch/tarFiles/sources/mille-%(version)s.tar.gz
 build_requires:

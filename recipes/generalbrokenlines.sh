@@ -1,6 +1,6 @@
 package: generalbrokenlines
 description: General Broken Lines track fit library
-version: "04.00.03"
+version: "04.00.09"
 source: https://gitlab.desy.de/claus.kleinwort/general-broken-lines
 tag: "v%(version)s"
 sources:
