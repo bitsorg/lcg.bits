@@ -142,6 +142,10 @@ function Configure() {
       _builtin_flags="-Dbuiltin_ftgl=OFF -Dbuiltin_gif=OFF -Dbuiltin_glew=ON -Dbuiltin_lz4=OFF -Dbuiltin_pcre=OFF -Dbuiltin_unuran=OFF -Dbuiltin_xxhash=OFF -Dbuiltin_zstd=OFF -Dcurl=ON"
     fi
     _builtin_flags+=" -Dbuiltin_openui5=ON -Dbuiltin_civetweb=ON"
+    # ROOT >= 6.41 refuses http/webgui without these web bundles (downloaded at build time).
+    if _ver_ge "$_root_ver" "6.41.00"; then
+      _builtin_flags+=" -Dbuiltin_jsroot=ON -Dbuiltin_mathjax=ON"
+    fi
   else
     _builtin_flags="-Dbuiltin_ftgl=ON -Dbuiltin_gif=ON -Dbuiltin_glew=ON -Dbuiltin_lz4=ON -Dbuiltin_pcre=ON -Dbuiltin_unuran=ON -Dbuiltin_xxhash=ON -Dbuiltin_zstd=ON"
   fi
