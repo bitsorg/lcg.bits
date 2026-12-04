@@ -1,6 +1,6 @@
 package: kkmcee
 description: KKMC-ee Monte Carlo generator for e+e- annihilation
-version: "5.01.00"
+version: "2026.11.24"
 source: https://github.com/KrakowHEPSoft/KKMCee
 tag: "v%(version)s"
 sources:
@@ -19,7 +19,7 @@ build_requires:
 license: LicenseRef-KKMC-ee
 # Redistribution cleared: Key4hep already distributes it on CVMFS (2026-10-19).
 patches:
-  - kkmcee-5.01.00.patch
+  - kkmcee-2026.11.24.patch
 ---
 #!/bin/bash -e
 ##############################
