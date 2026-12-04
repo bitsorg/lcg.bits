@@ -44,6 +44,7 @@ function Configure() {
     -DROOT_DIR="${ROOT_ROOT}" \
     -DHEPMC3_INSTALL_INTERFACES=ON \
     -DHEPMC3_Python_SITEARCH${Python_config_version_twodigit_nodot}=$INSTALLROOT/lib/python${Python_config_version_twodigit}/site-packages \
+    -DHEPMC3_Python_SITEARCH313="$INSTALLROOT/lib/python3.13/site-packages" \
     -DHEPMC3_PYTHON_VERSIONS="${Python_config_version_twodigit}" \
     "${_py[@]}"
 }
