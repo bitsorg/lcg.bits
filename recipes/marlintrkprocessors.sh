@@ -1,7 +1,7 @@
 package: marlintrkprocessors
 description: MarlinTrkProcessors track finding/fitting Marlin processors
-version: "02.12.08"
-tag: "v02-12-08"
+version: "02.13"
+tag: "v02-13"
 source: https://github.com/iLCSoft/MarlinTrkProcessors.git
 requires:
   - CMake
