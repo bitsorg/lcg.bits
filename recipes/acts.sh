@@ -13,6 +13,7 @@ requires:
   - eigen
   - ROOT
   - DD4hep
+  - EDM4hep
   - sympy
   - particle
   - hatchling
@@ -44,6 +45,7 @@ function Configure() {
     -DACTS_BUILD_PLUGIN_IDENTIFICATION=ON \
     -DACTS_BUILD_PLUGIN_DIGITIZATION=ON \
     -DACTS_BUILD_PLUGIN_DD4HEP=ON \
+    -DACTS_BUILD_PLUGIN_EDM4HEP=ON \
     -DACTS_BUILD_PLUGIN_JSON=ON \
     -DACTS_BUILD_PLUGIN_TGEO=ON \
     -DACTS_BUILD_UNITTESTS=OFF \
