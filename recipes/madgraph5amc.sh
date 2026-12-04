@@ -10,6 +10,10 @@ requires:
   - Python
   - syscalc
   - six
+  # Filled into the MG5 configuration (below), as lcgcmake does for atlas versions.
+  - collier
+  - gosam_contrib
+  - lhapdf
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
@@ -32,13 +36,15 @@ function Make() {
   (cd vendor/IREGI/src && make -f makefile_ML5_lib)
 }
 function MakeInstall() {
-  # "Install" by relocating the whole patched + partially-built tree into the
-  # prefix; bin/mg5_aMC discovers MG5DIR relative to itself (MadGraph has no install
-  # target). First rewrite the build path in the config files so the tree is consistent.
+  # "Install" by copying the patched, partly built tree into the prefix (bin/mg5_aMC
+  # finds MG5DIR relative to itself). First point the configs at the install and fill
+  # the patch's @..@ placeholders with the dependencies, as lcgcmake does.
   local cfg
   for cfg in input/mg5_configuration.txt input/.mg5_configuration_default.txt; do
     [ -f "${cfg}" ] || continue
-    sed -i.bak -e "s|${PWD}|${INSTALLROOT}|g" "${cfg}"
+    sed -i.bak -e "s|${PWD}|${INSTALLROOT}|g" \
+      -e "s|@syscalc@|${SYSCALC_ROOT}|g" -e "s|@ninja@|${GOSAM_CONTRIB_ROOT}/lib|g" \
+      -e "s|@collier@|${COLLIER_ROOT}/lib|g" -e "s|@lhapdf@|${LHAPDF_ROOT}/bin/lhapdf-config|g" "${cfg}"
     rm -f "${cfg}.bak"
   done
   mkdir -p "${INSTALLROOT}"
