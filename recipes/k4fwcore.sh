@@ -1,7 +1,7 @@
 package: k4fwcore
 description: Key4hep Gaudi-based core framework
-version: "01.05"
-tag: "v01-05"
+version: "01.08"
+tag: "v01-08"
 source: https://github.com/key4hep/k4FWCore.git
 requires:
   - CMake
