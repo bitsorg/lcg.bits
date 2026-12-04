@@ -41,6 +41,9 @@ function Configure() {
   # relocation install_name_tool overflows silently; pass the pad via CXXFLAGS.
   # -Wno-register is needed for the Cython-generated C++.
   local _cxxflags="-Wno-register $(bits_macos_relocatable_ldflags)"
+  # A Python reused from CVMFS can report a wrong LIBDIR/LIBPL in sysconfig, so
+  # build.py finds no libpython; also look under the running Python's prefix.
+  sed -i 's|^libpys = \[|libpys = [os.path.join(sys.prefix, "lib", sysconfig.get_config_var("LDLIBRARY"))] + [|' pyext/build.py.in
   # Flags mirror lcgcmake's YODA >= 2.1.0 build.
   ./configure --prefix=$INSTALLROOT \
     CXXFLAGS="$_cxxflags" \
