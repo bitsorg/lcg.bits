@@ -1,8 +1,11 @@
 package: opendatadetector
 description: Open Data Detector ACTS tracking geometry for benchmarks
-version: "6.0.2"
-tag: "v6.0.2"
+version: "6.0.4"
 source: https://gitlab.cern.ch/acts/OpenDataDetector.git
+tag: "v%(version)s"
+# 6.0.4 is not tagged in the repository: LCG's tarball is the source.
+sources:
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 requires:
   - CMake
   - DD4hep
