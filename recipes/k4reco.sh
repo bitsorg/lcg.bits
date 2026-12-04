@@ -1,7 +1,7 @@
 package: k4reco
 description: Key4hep reconstruction framework
-version: "0.3.0"
-tag: "v0.3.0"
+version: "0.5.0"
+tag: "v0.5.0"
 source: https://github.com/key4hep/k4Reco.git
 requires:
   - CMake
@@ -13,6 +13,7 @@ requires:
   - ilcutil
   - kaltest
   - ddkaltest
+  - fastjet
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
