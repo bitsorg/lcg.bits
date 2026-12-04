@@ -1,7 +1,7 @@
 package: lcfiplus
 description: LCFIPlus flavor tagging package for ILC/CLICdp
-version: "00.11.01"
-tag: "v00-11-01"
+version: "00.11.03"
+tag: "v00-11-03"
 source: https://github.com/lcfiplus/LCFIPlus.git
 requires:
   - CMake
