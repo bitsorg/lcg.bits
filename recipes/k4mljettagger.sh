@@ -1,7 +1,7 @@
 package: k4mljettagger
 description: Key4hep ML-based jet flavor tagger
-version: "0.1.1"
-tag: "v0.1.1"
+version: "0.1.4"
+tag: "v00.01.04"
 source: https://github.com/key4hep/k4MLJetTagger.git
 requires:
   - CMake
