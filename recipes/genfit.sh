@@ -1,10 +1,10 @@
 package: genfit
 description: GenFit generic track fitting framework
-version: "2.0.5"
+version: "2.3.0"
 source: https://github.com/GenFit/GenFit
 tag: "v%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/GenFit-2.0.5.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/GenFit-%(version)s.tar.gz
 requires:
   - CMake
   - ROOT
