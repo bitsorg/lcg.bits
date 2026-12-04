@@ -1,7 +1,7 @@
 package: k4simdelphes
 description: Key4hep Delphes fast simulation wrapper
-version: "00.07.06"
-tag: "v00-07-06"
+version: "00.09"
+tag: "v00-09"
 source: https://github.com/key4hep/k4SimDelphes.git
 requires:
   - CMake
