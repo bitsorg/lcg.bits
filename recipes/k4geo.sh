@@ -1,7 +1,7 @@
 package: k4geo
 description: Key4hep detector geometry descriptions (DD4hep)
-version: "00.24"
-tag: "v00-24"
+version: "00.27"
+tag: "v00-27"
 source: https://github.com/key4hep/k4geo.git
 requires:
   - CMake
