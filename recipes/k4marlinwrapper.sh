@@ -1,7 +1,7 @@
 package: k4marlinwrapper
 description: Key4hep Gaudi wrapper for Marlin processors
-version: "00.14"
-tag: "v00-14"
+version: "00.15.02"
+tag: "v00-15-02"
 source: https://github.com/key4hep/k4MarlinWrapper.git
 requires:
   - CMake
