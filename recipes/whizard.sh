@@ -9,6 +9,7 @@ sources:
 requires:
   - ocaml
   - lhapdf
+  - lhapdfsets
   - looptools
   - hoppet
   - hepmc3
@@ -57,14 +58,19 @@ else
 fi
 ##############################
 function Configure() {
-  cmake -E make_directory $INSTALLROOT/tmppdfsets
-  ${LHAPDF_ROOT}/bin/lhapdf --pdfdir=$INSTALLROOT/tmppdfsets --listdir=${LHAPDF_ROOT}/share/LHAPDF install cteq6l1 CT10
+  # cteq6l1 and CT10 come from lhapdfsets: lhapdf is built --disable-python,
+  # so its CLI cannot install sets. Check now; configure's error names no path.
+  local pdf_dir="${LHAPDFSETS_ROOT}/share/LHAPDF" pdf
+  for pdf in cteq6l1 CT10; do
+    [[ -s "$pdf_dir/$pdf/$pdf.info" ]] || {
+      echo "whizard: PDF set $pdf not in $pdf_dir (shipped by lhapdfsets)" >&2; return 1; }
+  done
   # macOS: HepMC3's ROOT interface makes whizard compile HepMC3Wrap.cpp against
   # ROOT v6.40 headers, which don't build under Apple clang 21. ROOT is only needed
   # for the optional RootTree writer, so force the rootIO probe off (uses Ascii/HEPEVT).
   bits_is_macos && bits_file_replace configure \
     'if ${hepmcconfig} --rootIO | grep rootIO >/dev/null 2>&1; then' 'if false; then'
-  LCIO_DIR=${LCIO_ROOT} LOOPTOOLS_DIR=${LOOPTOOLS_ROOT}/lib64 LHAPDF_DATA_PATH=$INSTALLROOT/tmppdfsets \
+  LCIO_DIR=${LCIO_ROOT} LOOPTOOLS_DIR=${LOOPTOOLS_ROOT}/lib64 LHAPDF_DATA_PATH="$pdf_dir" \
     HOPPET_DIR=${HOPPET_ROOT} LHAPDF_DIR=${LHAPDF_ROOT} HEPMC_DIR=${HEPMC3_ROOT} \
     ./configure --enable-hepmc --enable-fastjet --with-fastjet=${FASTJET_ROOT} \
       --enable-hoppet --enable-gosam --with-gosam=${GOSAM_ROOT}/bin \
