@@ -1,7 +1,7 @@
 package: fcc_config
 description: FCC (Future Circular Collider) detector configuration files
-version: "0.3.0"
-tag: "v0.3.0"
+version: "0.4.0"
+tag: "v0.4.0"
 source: https://github.com/HEP-FCC/FCC-config.git
 requires:
   - CMake
