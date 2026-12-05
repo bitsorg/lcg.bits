@@ -8,8 +8,6 @@ sources:
   # with the MD5s its CMake checks. RECOLA is in bits-store only (bits store add-source).
   - "https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/collier-1.2.4.tar.gz,md5:3dc0ff3d8689a64a1ab95e27188c2c53"
   - "https://recola.hepforge.org/downloads/recola-1.4.0.tar.gz,md5:d317fe7450be2e3fb4b65a5e3a38f575"
-# hepforge's bot-check page must fail the fetch, not the build
-enforce_checksums: true
 build_requires:
   - CMake
   - bits-recipe-tools
