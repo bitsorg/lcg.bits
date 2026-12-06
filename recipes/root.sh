@@ -177,16 +177,6 @@ function Configure() {
     FORTRAN_FLAG="-Dfortran=ON -DCMAKE_Fortran_COMPILER=$(dirname "$_cxx_bin")/gfortran"
   fi
 
-  # Compiler warning flags. Linux/gcc keeps the existing set; on macOS (clang)
-  # drop -fpermissive (unknown to clang) and silence clang's "unknown warning
-  # option" for the gcc -W flags. Darwin-gated; Linux flags are byte-identical.
-  _cxx_extra=" -fpermissive -Wno-stringop-overread -Wno-stringop-overflow -Wno-deprecated-declarations "
-  _c_extra=" -Wno-stringop-overread -Wno-stringop-overflow "
-  if bits_is_macos; then
-    _cxx_extra=" -Wno-deprecated-declarations -Wno-unknown-warning-option "
-    _c_extra=" -Wno-unknown-warning-option "
-  fi
-
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD"                                                      \
     ${CMAKE_GENERATOR:+-G "${CMAKE_GENERATOR}"}                             \
     -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}"                                 \
@@ -194,8 +184,6 @@ function Configure() {
     -DCMAKE_INSTALL_LIBDIR=lib                                              \
     -DCMAKE_CXX_STANDARD="${CMAKE_CXX_STANDARD}"                             \
     -DCMAKE_C_STANDARD=17                                                   \
-    -DCMAKE_CXX_FLAGS="${_cxx_extra}"                                       \
-    -DCMAKE_C_FLAGS="${_c_extra}"                                           \
     -DCMAKE_CXX_COMPILER="${COMPILER_CXX}"                                   \
     -DCMAKE_C_COMPILER="${COMPILER_CC}"                                      \
     ${ENABLE_COCOA}                                                         \
