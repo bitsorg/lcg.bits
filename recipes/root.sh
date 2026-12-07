@@ -54,7 +54,7 @@ prepend_path:
 MODULE_OPTIONS="--bin --lib --cmake --pylib"
 ##############################
 function Prepare() {
-  rsync -av --delete --exclude '**/.git' --delete-excluded --exclude '/build/' "${SOURCEDIR}/" ./
+  rsync -a --delete --exclude '**/.git' --delete-excluded --exclude '/build/' "${SOURCEDIR}/" ./
 
   _cling_cm="interpreter/cling/lib/Interpreter/CMakeLists.txt"
   if bits_is_macos && [ -f "${_cling_cm}" ] \
