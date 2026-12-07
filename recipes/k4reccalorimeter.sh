@@ -1,7 +1,7 @@
 package: k4reccalorimeter
 description: Key4hep calorimeter reconstruction algorithms
-version: "0.1.0pre18"
-tag: "v0.1.0pre18"
+version: "0.1.0pre21"
+tag: "v0.1.0pre21"
 source: https://github.com/HEP-FCC/k4RecCalorimeter.git
 requires:
   - CMake
