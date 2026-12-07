@@ -14,6 +14,7 @@ requires:
   - kaltest
   - ddkaltest
   - fastjet
+  - fjcontrib
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
