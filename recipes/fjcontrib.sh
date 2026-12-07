@@ -19,7 +19,10 @@ license: GPL-2.0-or-later
 MODULE_OPTIONS="--bin --lib"
 ##############################
 function Configure() {
-  ./configure --prefix=$INSTALLROOT --fastjet-config=${FASTJET_ROOT}/bin/fastjet-config
+  # -fPIC (as lcgcmake): the static contrib libs are linked into shared libraries
+  # (LHCb Rec's FindFJContrib takes lib/*.a); only fragile-shared adds it itself.
+  ./configure --prefix=$INSTALLROOT --fastjet-config=${FASTJET_ROOT}/bin/fastjet-config \
+              CXXFLAGS="-O2 -Wall -g -fPIC"
 }
 function Make() {
   # Build the static contrib libs plus the "fragile" shared library. Rivet links
