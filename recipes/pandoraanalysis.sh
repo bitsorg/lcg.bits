@@ -21,6 +21,9 @@ license: BSD-3-Clause
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+# 02.00.01 declares CMAKE_MINIMUM_REQUIRED(VERSION 2.8.2), below what CMake 4
+# accepts, and lcgcmake's devkey pins the same version.
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
 function Configure() {
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
