@@ -1,9 +1,9 @@
 package: bdsim
 description: Beam Delivery Simulation toolkit based on Geant4
-version: "1.7.8-rc1"
-tag: "1.7.8-rc1"
+version: "1.8.2"
+tag: "%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/%(name)s-%(version)s.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 requires:
   - CMake
   - Geant4
@@ -18,7 +18,7 @@ build_requires:
   - "GCC-Toolchain:(?!osx)"
 license: GPL-3.0-or-later
 patches:
-  - bdsim-1.7.8-rc1.patch
+  - "bdsim-1.8.2.patch:version=1.8.2 && strip=0"
 ---
 #!/bin/bash -e
 ##############################
