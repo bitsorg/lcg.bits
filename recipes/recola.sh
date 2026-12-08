@@ -16,6 +16,7 @@ license: GPL-3.0-or-later
 patches:
   - "recola-2.3.0.patch:version=2.3.0"
   - "recola-2.2.4.atlas1.patch:version=2.2.4.atlas1"
+  - "recola-2.2.4.atlas1-cmake4.patch:version=2.2.4.atlas1"   # 2.8.12 minimum: CMake 4 refuses
 ---
 #!/bin/bash -e
 ##############################

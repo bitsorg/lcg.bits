@@ -1,0 +1,13 @@
+CMake 4 refuses cmake_minimum_required below 3.5; 3.5 is what
+-DCMAKE_POLICY_VERSION_MINIMUM=3.5 would set.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -42,7 +42,7 @@
+ 
+ set(CMAKE_MACOSX_RPATH 1) 
+ set(CMAKE_CACHEFILE_DIR  CMakeFiles/)
+-cmake_minimum_required (VERSION 2.8.12)
++cmake_minimum_required (VERSION 3.5)
+ 
+ #-----------------------#
+ #  Project declaration  #
