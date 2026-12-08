@@ -20,6 +20,8 @@ build_requires:
   # CPython C API and don't compile against Python >= 3.12.
   - cython
 license: GPL-3.0-or-later
+patches:
+  - "yoda-2.1.4.patch:version=2.1.4"   # ATLAS _ATLAS_10 pins 2.1.4
 ---
 #!/bin/bash -e
 ##############################
