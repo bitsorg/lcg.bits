@@ -19,6 +19,7 @@ references:
   - cpe:2.3:a:cppchecksolutions:cppcheck:%(version)s
 patches:
   - "cppcheck-2.22.0.patch:version=2.22.0"
+  - "cppcheck-2.20.0.patch:version=2.20.0"   # ATLAS pins 2.20.0
 ---
 #!/bin/bash -e
 ##############################
