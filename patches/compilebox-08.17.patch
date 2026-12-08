@@ -1,0 +1,30 @@
+diff -ru a/COMPILEBOX/CMakeLists.txt b/COMPILEBOX/CMakeLists.txt
+--- a/COMPILEBOX/CMakeLists.txt	2026-11-12 15:14:35.000000000 +0000
++++ b/COMPILEBOX/CMakeLists.txt	2026-12-08 18:46:26.304005927 +0000
+@@ -90,9 +90,9 @@
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/Wbbj.git 92aa419f50e60333ef3b42454f26a049da4bfc8f User-Processes-V2 Wbbj "")
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/weakinos.git f371611f1d2fb8de52a906966d28414ffae97f62 User-Processes-V2 weakinos "")
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/bbH.git a9a7fd144d1c9c1b34847a4c7e9c477712ef7a1b User-Processes-V2 bbH "")
+-GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH.git 48827eba7261f25a89bcc448ddbed504c2580e48 User-Processes-V2 ggHH "")
+-GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH_SMEFT.git 3f4f8cd3895eed0d3a2d3cc99d1dd6a946974625 User-Processes-V2 ggHH_SMEFT "")
+-GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH_quartic.git 672469843abdb1ebd10fe5b9c071a05bba690af2 User-Processes-V2 ggHH_quartic "")
++GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH.git 48827eba7261f25a89bcc448ddbed504c2580e48 User-Processes-V2 ggHH "sed -i -e /Py_GetProgramFullPath/d -e /Py_GetPythonHome/d -e /Py_GetPath/d Virtual/hhgrid.c")
++GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH_SMEFT.git 3f4f8cd3895eed0d3a2d3cc99d1dd6a946974625 User-Processes-V2 ggHH_SMEFT "sed -i -e /Py_GetProgramFullPath/d -e /Py_GetPythonHome/d -e /Py_GetPath/d Virtual/hhgrid.c")
++GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/ggHH_quartic.git 672469843abdb1ebd10fe5b9c071a05bba690af2 User-Processes-V2 ggHH_quartic "sed -i -e /Py_GetProgramFullPath/d -e /Py_GetPythonHome/d -e /Py_GetPath/d Virtual/hhgrid.c")
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/VBF_Wp_Wm.git 5245b3ad5aff9dd585cfc2fd34a9c4cd50f6c23d User-Processes-V2 VBF_Wp_Wm "")
+ GETSRCGIT(https://gitlab.com/POWHEG-BOX/V2/User-Processes/VBF_W-Z.git b8ab4902d726f3a14bf0149f8d62f13e3bd9c37f User-Processes-V2 VBF_W-Z "")
+ 
+diff -ru a/COMPILEBOX/cmake/Modules/COMPILEBOX.cmake b/COMPILEBOX/cmake/Modules/COMPILEBOX.cmake
+--- a/COMPILEBOX/cmake/Modules/COMPILEBOX.cmake	2026-11-12 15:14:35.000000000 +0000
++++ b/COMPILEBOX/cmake/Modules/COMPILEBOX.cmake	2026-12-08 18:46:26.304005927 +0000
+@@ -725,6 +725,10 @@
+     ExternalProject_Add(${PWH}_${PRCslash}
+     SOURCE_DIR ${COMPILEBOX_DIR}/${X4}/${PRC}
+     CONFIGURE_COMMAND ${CMAKE_COMMAND} -E env "LD_LIBRARY_PATH=${COMPILEBOX_BUILD_LIBRARY_PATH}" ${CMAKE_COMMAND} -S ${COMPILEBOX_DIR}/${X4}/${PRC} -DCOMPILEOPENLOOPSPROCESSES=${COMPILEOPENLOOPSPROCESSES} -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX} -B ${CMAKE_BINARY_DIR}/${X4}-${PRC} -DPROCESS_DIR=${S}/${PWH}/${PRC} -DPOWHEG_DIR=${S}/${X4} -DCOMPILEBOX_DIR=${COMPILEBOX_DIR} "-DCOMPILEBOX_BUILD_LIBRARY_PATH:STRING=${COMPILEBOX_BUILD_LIBRARY_PATH}"
++        -DPython_ROOT_DIR=${Python_ROOT_DIR}
++        -DPython_EXECUTABLE=${Python_EXECUTABLE}
++        -DPython_INCLUDE_DIR=${Python_INCLUDE_DIR}
++        -DPython_LIBRARY=${Python_LIBRARY}
+     BUILD_COMMAND ${CMAKE_COMMAND} -E env "LD_LIBRARY_PATH=${COMPILEBOX_BUILD_LIBRARY_PATH}" ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR}/${X4}-${PRC}
+     ${_compilebox_build_jobserver_args}
+     INSTALL_COMMAND ${CMAKE_COMMAND} --install ${CMAKE_BINARY_DIR}/${X4}-${PRC}

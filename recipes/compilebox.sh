@@ -7,7 +7,8 @@ tag: "08.15"
 mem_per_job: 3 GiB
 sources:
   # Named by the LCG author tag (lcgcmake: author=ATLASOTF-08-15), whose dashed
-  # spelling %(version)s cannot build. Keep COMPILEBOX_AUTHOR below in step.
+  # spelling %(version)s cannot build: an override of version must set this too.
+  # COMPILEBOX_AUTHOR below follows the version.
   - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/compilebox-ATLASOTF-08-15.tar.gz
 requires:
   - CMake
@@ -31,12 +32,15 @@ requires:
   # As lcgcmake for 08.15: single-top-dec-pwhg needs GoSam's ninja and avh_olo.
   - gosam_contrib
   - madgraph5amc
+  # 08.16 and later read ggxy_DIR; lcgcmake builds no ggxy on aarch64.
+  - "ggxy:version>=08.16 && (?!aarch64)"
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: MIT
 patches:
   - "compilebox-08.15.patch:version=08.15"
+  - "compilebox-08.17.patch:version=08.17"
 ---
 #!/bin/bash -e
 ##############################
@@ -52,6 +56,7 @@ export RECOLASM_ATGC_WARSAW_ROOT_DIR="${RECOLA_SM_ATGC_WARSAW_ROOT}"
 export LOOPTOOLS_ROOT_DIR="${LOOPTOOLS_ROOT}"
 export GOSAMCONTRIB_ROOT_DIR="${GOSAM_CONTRIB_ROOT}"
 export MADGRAPH_DIR="${MADGRAPH5AMC_ROOT}"
+[ -z "${GGXY_ROOT:-}" ] || export ggxy_DIR="${GGXY_ROOT}/lib/cmake"
 ##############################
 # The nested process builds read CXXFLAGS from the env. GoSam's quadninja uses
 # __float128 literals (0.Q, 1.iQ): GNU dialect, same level as the stack's -std.
@@ -63,7 +68,7 @@ CXXFLAGS="${CXXFLAGS# }"; export CXXFLAGS="${CXXFLAGS% }"
 # LCG MCGenerators mirror; the process tarball must have the same author tag as
 # the source tarball in sources:, whose CMakeLists names its processes by hash.
 COMPILEBOX_GEN_URL="https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles"
-COMPILEBOX_AUTHOR="ATLASOTF-08-15"
+COMPILEBOX_AUTHOR="ATLASOTF-${PKGVERSION//./-}"   # 08.15 -> ATLASOTF-08-15
 # Optimisation for the huge machine-generated one-function sources (see
 # _LimitGeneratedOpt): -O2 on ttJ_MiNNLO's pentagon_gg.cpp needs > 6.8 GB.
 COMPILEBOX_GENERATED_OPT="${COMPILEBOX_GENERATED_OPT:--O0}"   # -O1 was still OOM-killed
