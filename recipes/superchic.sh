@@ -4,7 +4,7 @@ version: "5.7.1"
 source: https://github.com/superchic/superchic
 tag: "v%(version)s"
 sources:
-  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/superchic-v5.7.1.tar.gz
+  - https://lcgpackages.web.cern.ch/tarFiles/sources/MCGeneratorsTarFiles/superchic-v%(version)s.tar.gz
 requires:
   - CMake
   - lhapdf
