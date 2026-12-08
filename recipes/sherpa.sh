@@ -29,7 +29,8 @@ patches:
   # AddOns/Python/*.i call PyString_FromString / PyInt_FromLong, Python 2 C-API
   # that does not exist on 3.14 -- and this recipe builds the bindings
   # (SHERPA_ENABLE_PYTHON=ON). Same patch lcgcmake ships.
-  - "sherpa-3.0.5.patch:version=3.0.5 && strip=0"
+  # Also 3.0.4, which ATLAS pins (_ATLAS_10): the same calls, the patch applies.
+  - "sherpa-3.0.5.patch:version=3.0.5 || version=3.0.4 && strip=0"
 ---
 #!/bin/bash -e
 ##############################

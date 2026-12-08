@@ -30,7 +30,7 @@ license: GPL-3.0-or-later
 patches:
   # Same source tarball and the same Python 2 C-API calls as sherpa; lcgcmake
   # ships a byte-identical patch under its own name.
-  - "sherpa-3.0.5.patch:version=3.0.5.openmpi3 && strip=0"
+  - "sherpa-3.0.5.patch:version=3.0.5.openmpi3 || version=3.0.4.openmpi3 && strip=0"
 ---
 #!/bin/bash -e
 ##############################
