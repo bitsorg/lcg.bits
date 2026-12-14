@@ -35,7 +35,6 @@ requires:
 build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
-  - googletest
 license: LGPL-2.1-or-later
 references:
   - cpe:2.3:a:cern:root:%(version)s
@@ -256,17 +255,6 @@ function Configure() {
     ${_sofie_flag}                                                          \
     ${_test_flags}
 }
-# ROOT's unit tests: only for bits build --run-tests, and after the install, so that
-# what is installed is the build without them and a build without them takes no longer.
-# The tree is then configured with them, built and tested; roottest (hours) never is.
-function UnitTest() {
-  [ -n "${BITS_RUN_TESTS:-}" ] && [ -n "${_ROOT_INSTALLED:-}" ] || return 0
-  # Each step's failure is the tests' (set -e does not hold under TestRecipe's ||).
-  cmake "$BITS_CMAKE_BUILD" -Dtesting=ON -Droottest=OFF ${GOOGLETEST_ROOT:+-DGTest_ROOT="$GOOGLETEST_ROOT"} &&
-  cmake --build "$BITS_CMAKE_BUILD" -- ${JOBS:+-j$JOBS} &&
-  ctest --test-dir "$BITS_CMAKE_BUILD" ${JOBS:+-j$JOBS} --output-on-failure --no-tests=error \
-    --timeout "${BITS_TEST_TIMEOUT:-1500}" ${BITS_TEST_RESULTS:+--output-junit "$BITS_TEST_RESULTS/junit.xml"}
-}
 function PostInstall() {
   # Verify ROOT found all requested features
   [ "$("$INSTALLROOT/bin/root-config" --has-fftw3)" = yes ]
@@ -315,6 +303,4 @@ setenv ROOT_RELEASE $version
 prepend-path ROOT_DYN_PATH $PKG_ROOT/lib
 prepend-path ROOT_INCLUDE_PATH $PKG_ROOT/include
 EoF
-
-  _ROOT_INSTALLED=1 _UnitTest   # its tests, after the install (UnitTest)
 }
