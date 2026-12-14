@@ -1,4 +1,4 @@
-package: root-test
+package: ROOT-test
 version: "1"
 description: ROOT's test - its own tutorials, in C++ and Python, run in batch against the installed ROOT (bits build --run-tests)
 requires:

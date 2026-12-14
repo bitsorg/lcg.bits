@@ -1,4 +1,4 @@
-package: geant4-test
+package: Geant4-test
 version: "11.5.0"   # Geant4's examples, as geant4.sh's version (any 11.x installed works)
 description: Geant4's test - its basic examples B1 and B4a built against the installed Geant4 and run in batch (bits build --run-tests)
 source: https://github.com/Geant4/geant4
