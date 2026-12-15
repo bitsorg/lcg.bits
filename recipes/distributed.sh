@@ -1,0 +1,31 @@
+package: distributed
+description: Distributed Dask's distributed task scheduler
+version: "2026.1.0"
+tag: "2026.1.0"
+requires:
+  - Python
+  - PyYAML
+  - six
+  - cloudpickle
+  - tblib
+  - tornado
+  - psutil
+  - zict
+  - sortedcontainers
+  - toolz
+  - msgpack
+  - dask
+  - click
+  - Jinja2
+  - bokeh
+build_requires:
+  - bits-recipe-tools
+  - "GCC-Toolchain:(?!osx)"
+license: BSD-3-Clause
+---
+#!/bin/bash -e
+##############################
+. $(bits-include PythonPipRecipe)
+##############################
+MODULE_OPTIONS="--bin --python"
+##############################

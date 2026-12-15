@@ -1,0 +1,22 @@
+Backport the HDF5 linker flag fix from YODA merge request !421:
+https://gitlab.com/hepcedar/yoda/-/commit/79bca9ed672c065db1ccb2784f15122e360da4db
+Apply the fix to the generated configure script used by release tarball builds.
+Leave configure.ac unchanged to avoid triggering Autotools regeneration.
+
+--- a/configure
++++ b/configure
+@@ -20664,11 +20664,13 @@
+ test x${prefix} = xNONE && prefix=${ac_default_prefix}
+ 
+ 
+-  ## remove duplicate flags
++  ## Clean up linker flags for some reason separated by semicolons (and then misinterpreted by the shell)
++  HDF5_LIBS=$(echo "$HDF5_LIBS" | sed -e 's/;-l/ -l/g')
++  ## Remove duplicate flags
+   HDF5_LIBS=$(echo "$HDF5_LIBS" | tr ' ' '\n' | sort -u | tr '\n' ' ')
+   if test x$HDF5_TYPE = xparallel; then
+ 
+ 
+ 
+     { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking whether to compile using MPI" >&5
+ printf %s "checking whether to compile using MPI... " >&6; }

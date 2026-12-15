@@ -20,13 +20,14 @@ Users normally do not clone `lcg.bits` directly. You do not build from this dire
 
 ```bash
 bits init stacks.bits && cd stacks.bits     # or: git clone -b LCG_110 https://github.com/bitsorg/stacks.bits
-bits use build --docker --architecture x86_64-el9 --defaults gcc14::opt --set release=LCG_110
+bits use --architecture x86_64-el9 --defaults gcc14::opt
+bits use build --docker --set release=LCG_110
 bits build --dry-run ROOT                   # what would be reused and what built
 bits build ROOT                             # one package and its dependencies
 bits enter ROOT/latest                      # shell with ROOT loaded; `exit` to leave
 ```
 
-`--docker` builds in the platform's builder image; on a machine of the same platform `bits enter` then works here. Without it, bits builds with this machine's compilers and system packages, and reuses nothing the CI built. `bits build externals` builds all externals and `bits build generators` the MC generators. `bits q` lists what was built (add `-a <arch>` to `bits q`/`bits enter` if several architectures are installed in the work directory). Check the machine with `bits doctor`. To build elsewhere, `export BITS_WORK_DIR=/path/to/sw`.
+`--docker` builds in the platform's builder image; on a machine of the same platform `bits enter` then works here. Without it, bits builds with this machine's compilers and system packages, and reuses nothing the CI built. `bits build externals` builds all externals and `bits build generators` the MC generators. `bits q` lists what was built. Check the machine with `bits doctor`. To build elsewhere, `export BITS_WORK_DIR=/path/to/sw`.
 
 Any `package:` name in this repository can be built directly. Package names are the `package:` field of the recipe (`ROOT`, `Geant4`, `GCC-Toolchain`, `pythia8`), not necessarily the file name. The [stacks.bits README](https://github.com/bitsorg/stacks.bits#composing-profiles) explains the `--defaults` axes (compiler, build type, CUDA, release line) and the CVMFS layout.
 
@@ -37,9 +38,9 @@ Any `package:` name in this repository can be built directly. Package names are 
 | Branch | Role |
 |---|---|
 | `main` | Trunk. Used when no release is chosen (`release` = `main`). |
+| `dev` | Where recipe work happens; merged into `main` at release time. |
 | `LCG_110` | The LCG 110 release recipes. |
 | `LCG_110b` | LCG 110 with security upgrades of some packages. |
-| `devel` | Older development branch; not used by the default builds. |
 
 The `stacks.bits` `dev3`/`dev4` nightly profiles need no branch of their own: they build the release branch's recipes with a few packages pinned to development heads or fixed tags.
 
@@ -55,9 +56,37 @@ overrides:
 
 Pass the release on the command line, `--set release=LCG_110`. That is the convention every stacks-based community follows, so packages hash identically across groups and are reused from the binary store instead of rebuilt. The same value also names the `{release}` level of the CVMFS path (`/cvmfs/bits.cern.ch/lcg/releases/LCG_110/…`); `main` drops that level. A new release is a new branch here named after it (`LCG_<NNN>`). Without `--set`, `bits` takes the release from a `release:` in the chosen profiles, else from the branch of the `stacks.bits` checkout (`LCG_110-patches` gives `LCG_110`), else `main`; the branch must exist here.
 
+### Development and release workflow
+
+Recipe work goes on `dev`. `main` is what the default builds follow, so it moves
+only at release time.
+
+```sh
+# release time: main catches up with dev, then the release branch is cut from it
+git checkout main && git merge --ff-only dev
+git checkout -b LCG_111 main
+
+#   ... release-only fixes land on LCG_111 ...
+
+git tag LCG_111 LCG_111            # tag what was actually built
+git checkout main && git merge LCG_111
+git checkout dev  && git merge main
+```
+
+Three things make this hold:
+
+- **Tag the release branch, not `main` afterwards.** `main` can pick up unrelated
+  work between the release and the merge back, and a tag placed on it then stops
+  being the tree that was built.
+- **Merge the release fixes back; never cherry-pick them.** A merge keeps the ancestry honest.
+- **Merge `main` into `dev` after each release** (the last line above). Without it `main`
+  carries a merge commit `dev` lacks, and the next `dev` → `main` stops being a
+  fast-forward. `--ff-only` above is deliberate: it fails loudly rather than quietly
+  creating a merge.
+
 ### Editing recipes
 
-- Recipes are YAML headers plus a Bash body; most use the helpers from `bits-recipe-tools` (its recipe is in this repository; project: [bits-recipe-tools](https://github.com/bitsorg/bits-recipe-tools)). See [Writing Recipes with bits-recipe-tools](https://github.com/bitsorg/bits/blob/main/docs/COOKBOOK.md#writing-recipes-with-bits-recipe-tools).
+- Recipes are in [`recipes/`](recipes), one per package. They are YAML headers plus a Bash body; most use the helpers from `bits-recipe-tools` (its recipe is in this repository; project: [bits-recipe-tools](https://github.com/bitsorg/bits-recipe-tools)). See [Writing Recipes with bits-recipe-tools](https://github.com/bitsorg/bits/blob/main/docs/COOKBOOK.md#writing-recipes-with-bits-recipe-tools).
 - Patches applied by recipes are in [`patches/`](patches); the macOS Homebrew system layer is in [`macos/Brewfile`](macos/Brewfile).
 - Release-specific version pins belong in a defaults profile (`stacks.bits` `defaults-dev3.sh`/`defaults-dev4.sh`, or a community overlay), not in a copy of the recipe. See [Override a package version without editing the recipe](https://github.com/bitsorg/bits/blob/main/docs/COOKBOOK.md#override-a-package-version-without-editing-the-recipe).
 - To test a change, push it to a branch and build from `stacks.bits` with `--set release=<branch>`; `bits` clones that branch of `lcg.bits`. From `lhcb.bits`, use `--set lcg_branch=<branch>`: `--set release=<branch>` would also need a `stacks.bits` branch of that name, while `lcg_branch` selects only the `lcg.bits` branch.

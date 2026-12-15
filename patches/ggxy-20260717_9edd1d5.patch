@@ -1,0 +1,73 @@
+--- CMakeLists.txt
++++ CMakeLists.txt
+@@ -127,28 +127,29 @@
+ 
+ 
+ ###oneloop###
+-find_path(oneloop_src 
+-          NAMES CMakeLists.txt
+-          PATHS "lib_ext/oneloop/"
+-          NO_DEFAULT_PATH)
+-
+-set(oneloop_bin "${CMAKE_CURRENT_BINARY_DIR}/../oneloop")
+-set(oneloop_arg "-DNEW_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}")
+-set(oneloop_arg ${oneloop_arg} "-DCMAKE_Fortran_COMPILER=${CMAKE_Fortran_COMPILER}")
+-set(oneloop_arg ${oneloop_arg} "-DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}")
+-
+-ExternalProject_Add(oneloop
+-   SOURCE_DIR ${oneloop_src}
+-   BINARY_DIR ${oneloop_bin}
+-   CMAKE_ARGS ${oneloop_arg}
+-)
+-add_library(oneloopLIB SHARED IMPORTED)
+-set_target_properties(oneloopLIB PROPERTIES IMPORTED_LOCATION ${oneloop_bin}/liboneloop${CMAKE_SHARED_LIBRARY_SUFFIX})
+-target_link_libraries(ggxy oneloopLIB)
+-
+-set(CMAKE_INCLUDE_DIRECTORY ${CMAKE_INCLUDE_DIRECTORY} ${CMAKE_INSTALL_PREFIX}/include/oneloop)
+-add_dependencies(ggxy oneloop)
+-
++if(NOT onlyFF)
++   find_path(oneloop_src
++             NAMES CMakeLists.txt
++             PATHS "lib_ext/oneloop/"
++             NO_DEFAULT_PATH)
++
++   set(oneloop_bin "${CMAKE_CURRENT_BINARY_DIR}/../oneloop")
++   set(oneloop_arg "-DNEW_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}")
++   set(oneloop_arg ${oneloop_arg} "-DCMAKE_Fortran_COMPILER=${CMAKE_Fortran_COMPILER}")
++   set(oneloop_arg ${oneloop_arg} "-DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}")
++
++   ExternalProject_Add(oneloop
++      SOURCE_DIR ${oneloop_src}
++      BINARY_DIR ${oneloop_bin}
++      CMAKE_ARGS ${oneloop_arg}
++   )
++   add_library(oneloopLIB SHARED IMPORTED)
++   set_target_properties(oneloopLIB PROPERTIES IMPORTED_LOCATION ${oneloop_bin}/liboneloop${CMAKE_SHARED_LIBRARY_SUFFIX})
++   target_link_libraries(ggxy oneloopLIB)
++
++   set(CMAKE_INCLUDE_DIRECTORY ${CMAKE_INCLUDE_DIRECTORY} ${CMAKE_INSTALL_PREFIX}/include/oneloop)
++   add_dependencies(ggxy oneloop)
++endif()
+ 
+ ###cuttools###
+ if(NOT onlyFF)
+--- src/cmake/ggxyConfig.cmake.in
++++ src/cmake/ggxyConfig.cmake.in
+@@ -34,10 +34,12 @@
+ endif()
+ 
+ #oneloop
+-set(ONELOOP_INCLUDE_DIR "@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_INCLUDEDIR@/oneloop")
+-find_library(ONELOOP_LIBRARY_PATH oneloop HINTS ${GGXY_LIBS_DIR} REQUIRED)
+-set(GGXYLIBS ${GGXYLIBS} ${ONELOOP_LIBRARY_PATH})
+-include_directories(${ONELOOP_INCLUDE_DIR})
++if(NOT onlyFF)
++   set(ONELOOP_INCLUDE_DIR "@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_INCLUDEDIR@/oneloop")
++   find_library(ONELOOP_LIBRARY_PATH oneloop HINTS ${GGXY_LIBS_DIR} REQUIRED)
++   set(GGXYLIBS ${GGXYLIBS} ${ONELOOP_LIBRARY_PATH})
++   include_directories(${ONELOOP_INCLUDE_DIR})
++endif()
+ 
+ #cuttools
+ if(NOT onlyFF)
