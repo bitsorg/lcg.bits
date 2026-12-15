@@ -44,7 +44,7 @@ function Configure() {
       -DBUILD_TESTING=OFF \
       -DGARFIELD_WITH_CUDA=OFF \
       ${ROOT_ROOT:+-DROOT_DIR="${ROOT_ROOT}/cmake"} \
-      ${GEANT4_ROOT:+-DGeant4_DIR="${GEANT4_ROOT}/lib/Geant4-${GEANT4_VERSION}"} \
+      ${GEANT4_ROOT:+-DGeant4_DIR="${GEANT4_ROOT}/lib/cmake/Geant4"} \
       ${GSL_ROOT:+-DGSL_ROOT_DIR="${GSL_ROOT}"} \
       "${_gsl[@]}" "${_extra[@]}"
 }
