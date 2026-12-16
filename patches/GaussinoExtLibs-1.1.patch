@@ -1,0 +1,35 @@
+diff --git a/DD4hepDDG4Ext/CMakeLists.txt b/DD4hepDDG4Ext/CMakeLists.txt
+index fd71055b..f9e9dbe4 100644
+--- a/DD4hepDDG4Ext/CMakeLists.txt
++++ b/DD4hepDDG4Ext/CMakeLists.txt
+@@ -40,7 +40,7 @@ ExternalProject_Add(DD4hepDDG4Ext
+     -DDD4HEP_BUILD_PACKAGES=DDG4
+     -DDD4HEP_USE_GEANT4=ON
+     -DBUILD_DOCS=OFF
+-    -DCMAKE_INSTALL_PREFIX=${CMAKE_SOURCE_DIR}/InstallArea/$ENV{BINARY_TAG}
++    -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
+     -DBUILD_TESTING=OFF
+     -DCMAKE_CXX_STANDARD=${GAUDI_CXX_STANDARD}
+     -DDD4HEP_SELECTED_NAME=DD4hepDDG4
+@@ -48,7 +48,7 @@ ExternalProject_Add(DD4hepDDG4Ext
+ )
+ 
+ # FIXME: I reallt don't like this, why the python path is in lib?
+-install(DIRECTORY "${CMAKE_SOURCE_DIR}/InstallArea/$ENV{BINARY_TAG}/lib/python${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}/site-packages/"
++install(DIRECTORY "${CMAKE_INSTALL_PREFIX}/lib/python${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}/site-packages/"
+         DESTINATION python)
+ 
+ endif()                                                                                  
+diff --git a/HepMC3Config/CMakeLists.txt b/HepMC3Config/CMakeLists.txt
+index 15b2c105..eeec61b3 100644
+--- a/HepMC3Config/CMakeLists.txt
++++ b/HepMC3Config/CMakeLists.txt
+@@ -19,7 +19,7 @@ ExternalProject_Add(HepMC3Ext
+   GIT_REPOSITORY ${HEPMC3_GIT_SOURCE}
+   GIT_TAG ${HEPMC3_GIT_TAG}
+   CMAKE_ARGS 
+-  -DCMAKE_INSTALL_PREFIX=${CMAKE_SOURCE_DIR}/InstallArea/$ENV{BINARY_TAG}
++  -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
+        -DHEPMC3_ENABLE_PYTHON=OFF
+        -DHEPMC3_ENABLE_ROOTIO=OFF # FIXME: disabled because of HepMC & HepMC3 namespace collision
+        -DHEPMC3_INSTALL_INTERFACES=ON
