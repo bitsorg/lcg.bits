@@ -53,6 +53,11 @@ function Configure() {
   unset PYTHON_VERSION
   # Regenerate the Cython pyext rather than compiling the shipped *.cpp.
   [[ -n "$CYTHON_ROOT" ]] && rm -f pyext/rivet/*.cpp
+  # As for yoda: a Python reused from CVMFS can report a wrong INCLUDEPY/LIBDIR/LIBPL
+  # in sysconfig, so build.py finds no libpython; take Python.h from the running
+  # Python's paths, and also look for libpython under its prefix.
+  sed -i -e 's|sysconfig.get_config_var("INCLUDEPY")|sysconfig.get_paths()["include"]|' \
+    -e 's|^libpys = \[|libpys = [os.path.join(sys.prefix, "lib", sysconfig.get_config_var("LDLIBRARY"))] + [|' pyext/build.py.in
   # gcc 15 / libstdc++ no longer transitively include <cstdint>; force-include it
   # (Rivet uses uintptr_t etc. via RivetSTL.hh). Keep the stack CXXFLAGS.
   ./configure --prefix="$INSTALLROOT" \
