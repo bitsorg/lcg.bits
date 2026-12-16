@@ -1,5 +1,5 @@
 package: bits-recipe-tools
-version: "0.0.39"
+version: "0.0.40"
 sbom: tool
 license: GPL-3.0-or-later
 tag: "v%(version)s"
