@@ -29,6 +29,10 @@ prepend_path:
 ##############################
 MODULE_OPTIONS="--bin --lib"
 ##############################
+# MULTITHREADED=ON as LCG builds it (lcgcmake projects/CMakeLists.txt:392,434),
+# paired with the TLS model below, which only matters for an MT build. OFF was
+# the pool's inherited alidist default, set in defaults-gcc13.sh at the port;
+# the profile knob is long gone and only this literal was left behind.
 function Configure() {
   cmake -S "$BITS_CMAKE_SRC" -B "$BITS_CMAKE_BUILD" \
       -DCMAKE_INSTALL_PREFIX="${INSTALLROOT}" \
@@ -44,7 +48,7 @@ function Configure() {
     -DGEANT4_ENABLE_TESTING=OFF \
     -DBUILD_SHARED_LIBS=ON \
     -DGEANT4_INSTALL_EXAMPLES=OFF \
-    -DGEANT4_BUILD_MULTITHREADED=OFF \
+    -DGEANT4_BUILD_MULTITHREADED=ON \
     -DGEANT4_BUILD_TLS_MODEL=global-dynamic \
     -DGEANT4_BUILD_CXXSTD="${CXXSTD:-20}"
 }
