@@ -6,6 +6,7 @@ source: https://github.com/HEP-FCC/FCCSW.git
 requires:
   - CMake
   - DD4hep
+  - k4fwcore
   - k4geo
   - ROOT
 build_requires:

@@ -7,6 +7,7 @@ sources:
   - https://lcgpackages.web.cern.ch/tarFiles/sources/%(name)s-%(version)s.tar.gz
 requires:
   - CMake
+  - DD4hep
   - k4fwcore
   - delphes
   - pythia8
