@@ -12,6 +12,13 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: Apache-2.0
+# PostInstall sets these in the modulefile, which only a module load reads; the
+# spec is what init.sh carries, so a build and its tests see them too.
+env:
+  LCGEO: "$K4GEO_ROOT/share/k4geo"
+  K4GEO: "$K4GEO_ROOT/share/k4geo"
+  lcgeo_DIR: "$K4GEO_ROOT/share/k4geo"
+  k4geo_DIR: "$K4GEO_ROOT/share/k4geo"
 ---
 #!/bin/bash -e
 ##############################
