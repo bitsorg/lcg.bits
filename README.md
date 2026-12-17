@@ -57,7 +57,7 @@ overrides:
     tag: "%(lcg_branch)s"
 ```
 
-Pass the release on the command line, `--set release=LCG_110`. That is the convention every stacks-based community follows, so packages hash identically across groups and are reused from the binary store instead of rebuilt. The same value also names the `{release}` level of the CVMFS path (`/cvmfs/bits.cern.ch/lcg/releases/LCG_110/…`); `main` drops that level. A new release is a new branch here named after it (`LCG_<NNN>`); `--set lcg_branch=<branch>` builds another branch of this repository without moving the publish path. Without `--set`, `bits` takes the release from a `release:` in the chosen profiles, else from the branch of the `stacks.bits` checkout (`LCG_110-patches` gives `LCG_110`), else `main`; the branch must exist here.
+Pass the release on the command line, `--set release=LCG_110`. That is the convention every stacks-based community follows, so packages hash identically across groups and are reused from the binary store instead of rebuilt. The same value also names the `{release}` level of the CVMFS path (`/cvmfs/bits.cern.ch/lcg/releases/LCG_110/…`); `main` drops that level. A new release is a new branch here named after it (`LCG_<NNN>`); `--set lcg_branch=<branch>` builds another branch of this repository without moving the publish path. Without `--set`, `bits` takes the release from a `release:` in the chosen profiles, else from the branch of the `stacks.bits` checkout (`LCG_110-patches` gives `LCG_110`), else `main`; the branch or tag must exist here.
 
 ### Development and release workflow
 
@@ -71,7 +71,7 @@ git checkout -b LCG_111 main
 
 #   ... release-only fixes land on LCG_111 ...
 
-git tag LCG_111 LCG_111            # tag what was actually built
+git tag LCG_111a LCG_111           # tag what was actually built
 git checkout main && git merge LCG_111
 git checkout dev  && git merge main
 ```
