@@ -12,6 +12,9 @@ build_requires:
   - bits-recipe-tools
   - "GCC-Toolchain:(?!osx)"
 license: LGPL-3.0-or-later
+prepend_path:
+  ROOT_INCLUDE_PATH:
+    - "$VMC_ROOT/include/vmc"
 ---
 #!/bin/bash -e
 ##############################
