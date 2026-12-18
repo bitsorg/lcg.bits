@@ -35,12 +35,12 @@ Any `package:` name in this repository can be built directly. Package names are 
 
 ### Branches and releases
 
-| Branch | Role |
+| Ref | Role |
 |---|---|
 | `main` | Trunk. Used when no release is chosen (`release` = `main`). |
 | `dev` | Where recipe work happens; merged into `main` at release time. |
-| `LCG_110` | The LCG 110 release recipes. |
-| `LCG_110b` | LCG 110 with security upgrades of some packages. |
+| `LCG_110`, `LCG_108` | The release branches. |
+| `LCG_110a`, `LCG_110b`, `LCG_110c`, `LCG_108c`, `LCG_109` | Tags: what was built and published. `LCG_110b` and `LCG_110c` were cut from `main`, not from `LCG_110`. |
 
 The `stacks.bits` `dev3`/`dev4` nightly profiles need no branch of their own: they build the release branch's recipes with a few packages pinned to development heads or fixed tags.
 
