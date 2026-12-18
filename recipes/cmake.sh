@@ -45,3 +45,6 @@ EOF
 
 function Make()        { make ${JOBS:+-j$JOBS}; }
 function MakeInstall() { make install/strip; }
+# No ctest to run: testing is off above, and a package's own bin is not on PATH
+# at its own test step, so CMakeRecipe would not find ctest either.
+function UnitTest()    { :; }
